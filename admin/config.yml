@@ -1,0 +1,34 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: "vi"
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "blog"
+    label: "Cẩm Nang Du Lịch (Blog)"
+    label_singular: "Bài viết"
+    folder: "content/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    fields:
+      - { label: "Tiêu đề bài viết (H1 & SEO Title)", name: "title", widget: "string" }
+      - { label: "Đường dẫn SEO (slug, không dấu, gạch nối)", name: "slug", widget: "string", hint: "Ví dụ: kinh-nghiem-di-ba-na-hills" }
+      - { label: "Ngày đăng", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - label: "Chuyên mục"
+        name: "category"
+        widget: "select"
+        options:
+          - "Bà Nà Hills"
+          - "Núi Thần Tài"
+          - "Hội An"
+          - "Mikazuki 365"
+          - "Lịch Trình & Mẹo Tiết Kiệm"
+        default: "Lịch Trình & Mẹo Tiết Kiệm"
+      - { label: "Mô tả ngắn (SEO Meta Description)", name: "description", widget: "text", hint: "Nên dài khoảng 120–155 ký tự, chứa từ khóa chính." }
+      - { label: "Ảnh đại diện bài viết", name: "image", widget: "image", required: false }
+      - { label: "Nội dung bài viết", name: "body", widget: "markdown" }
