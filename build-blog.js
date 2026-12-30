@@ -457,6 +457,8 @@ function wrapPage({ title, description, prefix = '', active = 'home', schemaJson
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
   <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="xTYMDUC3BtiU8q-MUzbVx0GCi58MXo-ahHYopIDMV6g" />
+  <meta name="msvalidate.01" content="3B251C4B87A3FD02F4690F726B2E402F" />
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${escapeHtml(title)}" />
