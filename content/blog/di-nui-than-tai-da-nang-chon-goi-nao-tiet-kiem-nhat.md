@@ -4,7 +4,7 @@ slug: "di-nui-than-tai-da-nang-chon-goi-nao-tiet-kiem-nhat"
 date: "2026-12-29"
 category: "Núi Thần Tài"
 description: "Phân biệt rõ Vé vào cổng tiêu chuẩn, Gói Tích Lộc, Gói Nạp Khí và Gói Phát Lộc tại Suối Khoáng Nóng Núi Thần Tài để chọn đúng gói phù hợp nhất cho gia đình."
-image: "/assets/nuithantai.jpg"
+image: "/assets/photos/beach-hd.jpg"
 ---
 
 ## 1. Vé vào cổng tiêu chuẩn đã bao gồm những gì?

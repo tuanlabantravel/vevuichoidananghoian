@@ -4,7 +4,7 @@ slug: "kinh-nghiem-di-ba-na-hills-nen-mua-ve-le-hay-combo-buffet"
 date: "2026-12-30"
 category: "Bà Nà Hills"
 description: "So sánh chi tiết vé cáp treo lẻ và Combo Buffet trưa Bà Nà Hills, kèm 4 lưu ý quan trọng về khách Đà Nẵng, voucher ẩm thực và máng trượt để không tốn tiền oan."
-image: "/assets/bana.jpg"
+image: "/assets/photos/bana-hd.jpg"
 ---
 
 ## 1. So sánh nhanh: Vé cáp treo lẻ hay Combo Buffet trưa lợi hơn?

@@ -1,10 +1,7 @@
 /**
- * Zero-dependency static SEO blog generator for Decap CMS + Netlify.
- * Reads Markdown files from content/blog/*.md and generates:
- *  - blog/<slug>.html (full static SEO pages with Article Schema.org)
- *  - blog/index.html  (blog listing page)
- *  - blog/posts.json  (JSON feed for homepage)
- *  - sitemap.xml      (auto-updated XML sitemap)
+ * Multi-page Static OTA Site & SEO Blog Generator (Zero dependencies)
+ * Modeled on modern Vietnamese OTA UX (two-tier header, hero carousel, lead card,
+ * dedicated attraction pages, dynamic Decap CMS blog, and auto-sitemap).
  */
 const fs = require('fs');
 const path = require('path');
@@ -12,16 +9,169 @@ const path = require('path');
 const SITE_URL = 'https://vevuichoidananghoian.netlify.app';
 const CONTENT_DIR = path.join(__dirname, 'content', 'blog');
 const BLOG_OUT_DIR = path.join(__dirname, 'blog');
-
 fs.mkdirSync(CONTENT_DIR, { recursive: true });
 fs.mkdirSync(BLOG_OUT_DIR, { recursive: true });
 
+const SOCIALS = {
+  zalo: 'https://zalo.me/0329327491',
+  phoneDisplay: '0329 327 491',
+  phoneHref: 'tel:0329327491',
+  facebook: 'https://www.facebook.com/vevuichoidananghoian',
+  instagram: 'https://www.instagram.com/vevuichoidananghoian',
+  threads: 'https://www.threads.net/@vevuichoidananghoian',
+  tiktok: 'https://www.tiktok.com/@vevuichoidananghoian',
+  handle: '@vevuichoidananghoian'
+};
+
+// Complete 5-attraction catalog (100% verified from Vntix Đà Nẵng – Hội An price sheet)
+const ATTRACTIONS = [
+  {
+    slug: 've-ba-na-hills',
+    shortName: 'Bà Nà Hills',
+    title: 'Vé Sun World Bà Nà Hills',
+    city: 'Đà Nẵng',
+    tag: 'Vé QR · Xác nhận tức thì',
+    saveBadge: 'Tiết kiệm tới 60k/vé',
+    priceOld: '1.000.000đ',
+    priceFrom: '960.000đ',
+    heroImg: 'assets/photos/bana-hd.jpg',
+    galleryImg: 'assets/photos/bana2-hd.jpg',
+    address: 'Hòa Phú, Hòa Vang, Đà Nẵng',
+    hours: '08:00 – 22:00 hàng ngày (tùy thời tiết)',
+    summary: 'Tổ hợp vui chơi trên đỉnh núi Chúa với Cầu Vàng biểu tượng, Làng Pháp cổ kính, vườn hoa Le Jardin, công viên Fantasy Park và hệ thống buffet quốc tế.',
+    seoDesc: 'Đặt vé cáp treo & Combo Buffet trưa Sun World Bà Nà Hills giá đại lý ưu đãi. Nhận vé điện tử QR chính hãng trong 3 phút qua Zalo 0329 327 491.',
+    packages: [
+      { name: 'Vé cáp treo khách ngoại tỉnh', sub: 'Cáp treo khứ hồi + Cầu Vàng + Làng Pháp + Fantasy Park', target: 'Người lớn / Trẻ em', old: '1.000.000đ / 800.000đ', deal: 'Từ 960.000đ / 775.000đ' },
+      { name: 'Combo Cáp treo + Buffet trưa ngoại tỉnh', sub: 'Nhà hàng Bốn Mùa (10h30 / 12h30) hoặc Bharata', target: 'Người lớn / Trẻ em', old: '1.300.000đ / 1.000.000đ', deal: 'Từ 1.240.000đ / 950.000đ' },
+      { name: 'Combo Cáp treo + Voucher ẩm thực ngoại tỉnh', sub: 'Voucher ăn uống dùng khung 09:00–16:00', target: 'Người lớn', old: '1.250.000đ', deal: 'Từ 1.190.000đ' },
+      { name: 'Combo Bà Nà by Night (từ 15h00)', sub: 'Cáp treo + Buffet tối Beer Plaza (17h30–21h00) + xe bus ĐN 14h00', target: 'Người lớn / Trẻ em', old: '1.050.000đ / 850.000đ', deal: 'Từ 990.000đ / 805.000đ' },
+      { name: 'Vé cáp treo khách Đà Nẵng (thường trú ĐN)', sub: 'Bắt buộc xuất trình CCCD gốc có ảnh tại cổng', target: 'Người lớn / Trẻ em', old: '650.000đ / 550.000đ', deal: 'Từ 625.000đ / 525.000đ' },
+      { name: 'Combo Cáp treo + Buffet khách Đà Nẵng', sub: 'Nhà hàng Bốn Mùa (10h30 / 12h30)', target: 'Người lớn / Trẻ em', old: '1.000.000đ / 750.000đ', deal: 'Từ 955.000đ / 730.000đ' },
+      { name: 'Gói FIRST 18–25 (sinh từ 2001)', sub: 'Cáp treo lẻ hoặc Combo Cáp + Buffet trưa', target: 'Khách ≤ 25 tuổi', old: '500.000đ / 800.000đ', deal: 'Từ 485.000đ / 765.000đ' },
+      { name: 'Dịch vụ bổ sung (Wowpass / Máng trượt / Hầm rượu)', sub: 'Wowpass Silver 275k, Máng trượt 1–3 lượt, Hầm rượu Debay', target: 'Theo nhu cầu', old: 'Từ 100.000đ', deal: 'Từ 95.000đ' }
+    ],
+    notes: [
+      'Vé cáp treo dùng 1 lần trong hạn in trên vé; nếu muốn dùng nhiều ngày theo chương trình cần đến Phòng Vé lấy Face ID trước lần đi đầu.',
+      'Không bao gồm trong vé cáp treo: Bảo tàng sáp, Hầm rượu Debay, máng trượt, phim 10D, leo núi và trò chơi có thưởng.',
+      'Khách Đà Nẵng bắt buộc xuất trình CCCD bản gốc có ảnh (trẻ em mang giấy khai sinh gốc).',
+      'Voucher ẩm thực chỉ dùng từ 09:00–16:00, 1 lần/ngày, không hoàn hủy và không hoàn tiền thừa.',
+      'Máng trượt hoạt động 08:30–17:30 tùy thời tiết; trẻ dưới 120cm không được chơi, 120–140cm phải đi cùng người lớn.'
+    ]
+  },
+  {
+    slug: 've-nui-than-tai',
+    shortName: 'Núi Thần Tài',
+    title: 'Vé Công Viên Suối Khoáng Nóng Núi Thần Tài',
+    city: 'Đà Nẵng',
+    tag: 'Vé QR · Ưu đãi sâu',
+    saveBadge: 'Tiết kiệm tới 65k/vé',
+    priceOld: '490.000đ',
+    priceFrom: '440.000đ',
+    heroImg: 'assets/photos/beach-hd.jpg',
+    galleryImg: 'assets/photos/dragon-hd.jpg',
+    address: 'Khu bảo tồn Bà Nà Núi Chúa, thôn Phú Túc, Hòa Phú, Hòa Vang, Đà Nẵng',
+    hours: '08:30 – 17:30 hàng ngày',
+    summary: 'Khu du lịch suối khoáng nóng tự nhiên lớn nhất Đà Nẵng: tắm khoáng, Onsen chuẩn Nhật, công viên nước, công viên khủng long, tắm bùn và ẩm thực Lẩu/BBQ.',
+    seoDesc: 'Đặt vé Suối Khoáng Nóng Núi Thần Tài Đà Nẵng giá đại lý: Vé vào cổng từ 440k, Gói Tích Lộc từ 690k, Gói Nạp Khí tắm bùn. Xuất vé QR nhanh 3 phút.',
+    packages: [
+      { name: 'Vé vào cổng tiêu chuẩn', sub: 'Đền Thần Tài, tắm khoáng, Onsen, xông hơi, công viên nước, phim 9D–12D, kayak', target: 'Người lớn / Trẻ em', old: '490.000đ / 245.000đ', deal: 'Từ 440.000đ / 215.000đ' },
+      { name: 'Gói Tích Lộc (Vào cổng + Ăn trưa)', sub: 'Gói bán chạy & tiết kiệm nhất cho gia đình đi cả ngày', target: 'Người lớn / Trẻ em', old: '755.000đ / 378.000đ', deal: 'Từ 690.000đ / 340.000đ' },
+      { name: 'Gói Nạp Khí (Vào cổng + Tắm bùn)', sub: 'Thư giãn bùn khoáng tự nhiên (tối thiểu 2 khách/bồn)', target: 'Người lớn / Trẻ em', old: '670.000đ / 335.000đ', deal: 'Từ 625.000đ / 315.000đ' },
+      { name: 'Vé vào cổng + Tắm bùn + Ăn trưa', sub: 'Trải nghiệm trọn vẹn nhất trong ngày', target: 'Người lớn / Trẻ em', old: '935.000đ / 468.000đ', deal: 'Từ 880.000đ / 440.000đ' },
+      { name: 'Gói Phát Lộc (Vào cổng + Lẩu/BBQ 405k)', sub: 'Phục vụ tại nhà hàng Phượng Hoàng', target: 'Người lớn / Trẻ em', old: '865.000đ / 433.000đ', deal: 'Từ 810.000đ / 408.000đ' },
+      { name: 'Vé vào cổng sau 14h00', sub: 'Phù hợp lịch trình chiều thư giãn', target: 'Người lớn / Trẻ em', old: '390.000đ / 195.000đ', deal: 'Từ 350.000đ / 178.000đ' },
+      { name: 'Thuê Bungalow nghỉ riêng', sub: 'Trước 14h00 / Sau 14h00', target: 'Theo căn', old: '800.000đ / 500.000đ', deal: 'Từ 740.000đ / 465.000đ' }
+    ],
+    notes: [
+      'Dịch vụ tắm bùn áp dụng tối thiểu 2 khách/bồn; nếu sử dụng 1 khách/bồn phụ thu 100.000đ/khách.',
+      'Combo Lẩu/BBQ phục vụ tại nhà hàng Phượng Hoàng trong khuôn viên khu du lịch.',
+      'Nên mang theo đồ bơi, khăn tắm cá nhân, kem chống nắng và túi chống nước điện thoại.'
+    ]
+  },
+  {
+    slug: 've-ky-uc-hoi-an',
+    shortName: 'Ký Ức Hội An',
+    title: 'Vé Show Ký Ức Hội An & Công Viên Ấn Tượng',
+    city: 'Hội An',
+    tag: 'Vé QR · Chiết khấu cao',
+    saveBadge: 'Tiết kiệm tới 80k/vé',
+    priceOld: '600.000đ',
+    priceFrom: '530.000đ',
+    heroImg: 'assets/photos/hoian-night-hd.jpg',
+    galleryImg: 'assets/photos/hoian-day-hd.jpg',
+    address: 'Cồn Hến, 200 Nguyễn Tri Phương (rẽ trái), Cẩm Nam, Hội An',
+    hours: 'Công viên mở 16:00 – 22:00 • Show chính 20:00 – 21:00',
+    summary: 'Chương trình biểu diễn nghệ thuật thực cảnh ngoài trời quy mô hàng đầu Việt Nam với 500 diễn viên, tặng kèm vé vào Công viên Ấn Tượng Hội An.',
+    seoDesc: 'Đặt vé Show Ký Ức Hội An giá đại lý ưu đãi: Ghế ECO từ 530k, HIGH từ 680k, VIP từ 1.120k (đã gồm Công viên Ấn Tượng). Xuất vé QR nhanh qua Zalo.',
+    packages: [
+      { name: 'Ghế hạng ECO (Show + Công viên Ấn Tượng)', sub: 'Vị trí dễ tiếp cận, tiết kiệm nhất', target: 'Người lớn / Trẻ em', old: '600.000đ / 300.000đ', deal: 'Từ 530.000đ / 275.000đ' },
+      { name: 'Ghế hạng HIGH (Show + Công viên Ấn Tượng)', sub: 'Khán đài cao, bao quát trọn sân khấu thực cảnh', target: 'Người lớn / Trẻ em', old: '750.000đ / 375.000đ', deal: 'Từ 680.000đ / 350.000đ' },
+      { name: 'Ghế hạng VIP (Show + Công viên Ấn Tượng)', sub: 'Khu trung tâm có mái che, tầm nhìn đẹp nhất', target: 'Người lớn / Trẻ em', old: '1.200.000đ / 600.000đ', deal: 'Từ 1.120.000đ / 575.000đ' },
+      { name: 'Buffet Gánh (Ẩm thực phố cổ)', sub: 'Thưởng thức trước giờ diễn chính', target: 'Người lớn / Trẻ em', old: '250.000đ / 100.000đ', deal: 'Từ 230.000đ / 95.000đ' },
+      { name: 'Buffet BBQ', sub: 'Thực đơn nướng phong phú tại công viên', target: 'Người lớn / Trẻ em', old: '350.000đ / 150.000đ', deal: 'Từ 330.000đ / 142.000đ' }
+    ],
+    notes: [
+      'Vé Show đã bao gồm vé vào cổng Công viên Ấn Tượng Hội An — nên đến từ 17:30–18:00 để xem các minishow và chụp ảnh.',
+      'Hạng ghế HIGH có góc nhìn bao quát hiệu ứng ánh sáng và đội hình 500 diễn viên rất đẹp theo tầm giá.',
+      'Nên nhắn Zalo check lịch diễn theo ngày (show thường nghỉ định kỳ 1 ngày trong tuần tùy mùa).'
+    ]
+  },
+  {
+    slug: 've-rung-dua-7-mau',
+    shortName: 'Rừng Dừa 7 Mẫu',
+    title: 'Vé Thuyền Thúng Rừng Dừa 7 Mẫu Hội An',
+    city: 'Hội An',
+    tag: 'Vé QR · Trải nghiệm miền sông nước',
+    saveBadge: 'Tiết kiệm 40k/thúng',
+    priceOld: '200.000đ',
+    priceFrom: '160.000đ',
+    heroImg: 'assets/photos/basket-hd.jpg',
+    galleryImg: 'assets/photos/hoian-day-hd.jpg',
+    address: 'Thôn Vạn Lăng, xã Cẩm Thanh, Hội An (cách Phố Cổ 4km)',
+    hours: '07:30 – 17:30 hàng ngày (đẹp nhất 15:00 – 17:00)',
+    summary: 'Trải nghiệm chèo thuyền thúng len lỏi trong rừng dừa nước xanh mát 20–30 phút, xem nghệ nhân biểu diễn múa thúng xoay vòng và quăng chài bắt cá.',
+    seoDesc: 'Đặt vé thuyền thúng Rừng Dừa 7 Mẫu Hội An trọn gói chỉ từ 160k/thúng (tối đa 2 người lớn + 1 bé dưới 5 tuổi), gồm vé cổng, múa thúng và quăng chài.',
+    packages: [
+      { name: 'Vé thuyền thúng trọn gói (Mọi quốc tịch)', sub: 'Bao gồm vé vào cổng, đi thúng 20–30 phút, xem múa thúng & quăng chài', target: '1 Thúng (tối đa 2 NL + 1 bé < 5t)', old: '200.000đ / thúng', deal: 'Từ 160.000đ / thúng' }
+    ],
+    notes: [
+      'Quy định an toàn: Tối đa 2 người lớn, hoặc 2 người lớn + 1 trẻ em dưới 5 tuổi trên 1 thuyền thúng.',
+      'Điểm đón khách: Thôn Vạn Lăng, xã Cẩm Thanh, Hội An — có hỗ trợ gửi định vị chính xác qua Zalo.',
+      'Khung giờ mát và lên ảnh đẹp nhất là 08:00–10:00 sáng hoặc 15:00–17:00 chiều (kết hợp dạo Phố Cổ & Show Ký Ức buổi tối).'
+    ]
+  },
+  {
+    slug: 've-mikazuki-365',
+    shortName: 'Mikazuki 365',
+    title: 'Vé Công Viên Nước Mikazuki 365 Đà Nẵng',
+    city: 'Đà Nẵng',
+    tag: 'Vé QR · Công viên nước 4 mùa',
+    saveBadge: 'Giá đại lý ưu đãi',
+    priceOld: '350.000đ',
+    priceFrom: '335.000đ',
+    heroImg: 'assets/photos/dragon-hd.jpg',
+    galleryImg: 'assets/photos/beach-hd.jpg',
+    address: 'Khu du lịch Xuân Thiều, Nguyễn Tất Thành, Liên Chiểu, Đà Nẵng',
+    hours: '09:00 – 19:00 hàng ngày',
+    summary: 'Công viên nước trong nhà & ngoài trời 4 mùa chuẩn Nhật Bản, tích hợp suối khoáng nóng Onsen (khu chung & khu riêng nam/nữ) cùng khu vui chơi trẻ em Ninja Kids Park.',
+    seoDesc: 'Đặt vé Công Viên Nước Mikazuki 365 Đà Nẵng giá đại lý: Vé khách Việt Nam, ưu đãi địa phương Đà Nẵng/Huế/Quảng Ngãi, vé khách quốc tế & combo ăn trưa/tối.',
+    packages: [
+      { name: 'Vé vui chơi khách Việt Nam', sub: 'Công viên nước trong nhà & ngoài trời + Onsen + Ninja Kids Park', target: 'Người lớn / Trẻ em', old: '350.000đ / 200.000đ', deal: 'Từ 335.000đ / 192.000đ' },
+      { name: 'Vé vui chơi kèm ăn trưa (Khách VN)', sub: 'Tiện lợi vui chơi trọn ngày tại resort', target: 'Người lớn / Trẻ em', old: '510.000đ / 325.000đ', deal: 'Từ 485.000đ / 310.000đ' },
+      { name: 'Vé vui chơi kèm ăn tối (Khách VN)', sub: 'Thưởng thức ẩm thực Nhật Bản buổi tối', target: 'Người lớn / Trẻ em', old: '850.000đ / 580.000đ', deal: 'Từ 810.000đ / 555.000đ' },
+      { name: 'Ưu đãi người địa phương (Đà Nẵng, Huế, Quảng Ngãi)', sub: 'Cần mang CCCD bản gốc khi check-in', target: 'Người lớn / Trẻ em', old: '175.000đ / 100.000đ', deal: 'Từ 160.000đ / 92.000đ' },
+      { name: 'Vé vui chơi khách Quốc tế', sub: 'Có sẵn gói lẻ, kèm ăn trưa (545k) & ăn tối (860k)', target: 'Người lớn / Trẻ em', old: '430.000đ / 250.000đ', deal: 'Từ 395.000đ / 232.000đ' }
+    ],
+    notes: [
+      'Giờ hoạt động: 09:00 – 19:00 tất cả các ngày trong tuần (giá cuối tuần có thể thay đổi so với ngày thường).',
+      'Rất phù hợp cho gia đình có trẻ nhỏ hoặc những ngày thời tiết nắng gắt / mưa nhẹ nhờ khu bể tạo sóng và trượt nước trong nhà có mái che.',
+      'Đã bao gồm trải nghiệm tắm khoáng nóng Onsen chuẩn Nhật (khu ngoài trời và khu riêng nam/nữ trong nhà).'
+    ]
+  }
+];
+
 function escapeHtml(str = '') {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function parseFrontmatter(raw) {
@@ -29,394 +179,793 @@ function parseFrontmatter(raw) {
   const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!match) return { data: {}, body: normalized };
   const data = {};
-  const lines = match[1].split('\n');
-  for (const line of lines) {
+  for (const line of match[1].split('\n')) {
     const idx = line.indexOf(':');
     if (idx === -1) continue;
     const key = line.slice(0, idx).trim();
     let val = line.slice(idx + 1).trim();
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-      val = val.slice(1, -1);
-    }
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) val = val.slice(1, -1);
     data[key] = val;
   }
   return { data, body: match[2].trim() };
 }
 
-function inlineMarkdown(text) {
+function inlineMd(text) {
   let s = escapeHtml(text);
-  // Images ![alt](url)
-  s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" class="article-img" loading="lazy" />');
-  // Links [text](url)
-  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  // Bold **text**
+  s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1" style="border-radius:12px;margin:18px 0;" loading="lazy" />');
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:underline;">$1</a>');
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  // Italic *text*
   s = s.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
-  // Inline code
-  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
   return s;
 }
 
-function markdownToHtml(md) {
+function mdToHtml(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
-  let html = [];
-  let inUl = false;
-  let inOl = false;
-
-  const closeLists = () => {
-    if (inUl) { html.push('</ul>'); inUl = false; }
-    if (inOl) { html.push('</ol>'); inOl = false; }
-  };
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line) {
-      closeLists();
-      continue;
-    }
-    if (line.startsWith('### ')) {
-      closeLists();
-      html.push(`<h3>${inlineMarkdown(line.slice(4))}</h3>`);
-    } else if (line.startsWith('## ')) {
-      closeLists();
-      html.push(`<h2>${inlineMarkdown(line.slice(3))}</h2>`);
-    } else if (line.startsWith('# ')) {
-      closeLists();
-      html.push(`<h2>${inlineMarkdown(line.slice(2))}</h2>`);
-    } else if (line.startsWith('> ')) {
-      closeLists();
-      html.push(`<blockquote>${inlineMarkdown(line.slice(2))}</blockquote>`);
-    } else if (/^[-*]\s+/.test(line)) {
-      if (inOl) { html.push('</ol>'); inOl = false; }
-      if (!inUl) { html.push('<ul>'); inUl = true; }
-      html.push(`<li>${inlineMarkdown(line.replace(/^[-*]\s+/, ''))}</li>`);
-    } else if (/^\d+\.\s+/.test(line)) {
-      if (inUl) { html.push('</ul>'); inUl = false; }
-      if (!inOl) { html.push('<ol>'); inOl = true; }
-      html.push(`<li>${inlineMarkdown(line.replace(/^\d+\.\s+/, ''))}</li>`);
-    } else {
-      closeLists();
-      html.push(`<p>${inlineMarkdown(line)}</p>`);
-    }
+  let out = [], inUl = false, inOl = false;
+  const close = () => { if (inUl) { out.push('</ul>'); inUl = false; } if (inOl) { out.push('</ol>'); inOl = false; } };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { close(); continue; }
+    if (line.startsWith('### ')) { close(); out.push(`<h3 style="font-size:19px;font-weight:800;color:var(--navy);margin:24px 0 8px;">${inlineMd(line.slice(4))}</h3>`); }
+    else if (line.startsWith('## ')) { close(); out.push(`<h2 style="font-size:24px;font-weight:900;color:var(--navy);margin:32px 0 12px;">${inlineMd(line.slice(3))}</h2>`); }
+    else if (line.startsWith('> ')) { close(); out.push(`<blockquote style="border-left:4px solid var(--amber);background:var(--ice);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0;color:var(--navy);font-weight:600;">${inlineMd(line.slice(2))}</blockquote>`); }
+    else if (/^[-*]\s+/.test(line)) { if (inOl) { out.push('</ol>'); inOl = false; } if (!inUl) { out.push('<ul style="margin:0 0 16px 22px;">'); inUl = true; } out.push(`<li style="margin-bottom:6px;">${inlineMd(line.replace(/^[-*]\s+/, ''))}</li>`); }
+    else if (/^\d+\.\s+/.test(line)) { if (inUl) { out.push('</ul>'); inUl = false; } if (!inOl) { out.push('<ol style="margin:0 0 16px 22px;">'); inOl = true; } out.push(`<li style="margin-bottom:6px;">${inlineMd(line.replace(/^\d+\.\s+/, ''))}</li>`); }
+    else { close(); out.push(`<p style="margin-bottom:15px;color:var(--text);font-size:15.5px;">${inlineMd(line)}</p>`); }
   }
-  closeLists();
-  return html.join('\n');
+  close();
+  return out.join('\n');
 }
 
 function formatDateVi(iso) {
-  if (!iso) return '';
-  const parts = String(iso).slice(0, 10).split('-');
-  if (parts.length !== 3) return iso;
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  const p = String(iso || '').slice(0, 10).split('-');
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
 }
 
-function resolveImgPath(img, prefix = '../') {
-  if (!img) return '';
-  if (img.startsWith('http://') || img.startsWith('https://')) return img;
-  if (img.startsWith('/')) return prefix + img.slice(1);
-  return prefix + img;
-}
-
-const SHARED_STYLES = `
-  :root {
-    --ink: #0B192C; --ink-soft: #334155; --muted: #64748B;
-    --navy: #072B49; --navy-deep: #041C32; --gold: #C8963E; --gold-light: #F3D999;
-    --accent: #D95D16; --accent-hover: #BF4D0C;
-    --surface: #FFFFFF; --sand: #F7F5F0; --border: #E5E7EB; --border-soft: #EFECE6;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); background: var(--surface); line-height: 1.75; }
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; display: block; }
-  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  .narrow { max-width: 820px; margin: 0 auto; padding: 0 24px; }
-  header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
-  .brand strong { display: block; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.2; }
-  .brand span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
-  .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
-  .nav-links a:hover { color: var(--navy); }
-  .btn-header { background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 700; padding: 10px 18px; border-radius: 999px; white-space: nowrap; }
-  .btn-header:hover { background: var(--accent); }
-  .page-hero { background: var(--sand); border-bottom: 1px solid var(--border-soft); padding: 48px 0 42px; }
-  .breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .breadcrumb a:hover { color: var(--navy); text-decoration: underline; }
-  .cat-pill { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); margin-bottom: 10px; }
-  h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4vw, 42px); color: var(--navy); line-height: 1.22; margin-bottom: 14px; }
-  .meta-line { font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 16px; }
-  .article-wrap { padding: 44px 0 64px; }
-  .cover-img { width: 100%; max-height: 440px; object-fit: cover; border-radius: 14px; margin-bottom: 32px; border: 1px solid var(--border-soft); }
-  .prose h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: var(--navy); margin: 34px 0 12px; line-height: 1.3; }
-  .prose h3 { font-size: 19px; font-weight: 800; color: var(--navy); margin: 24px 0 10px; }
-  .prose p { margin-bottom: 16px; color: var(--ink-soft); font-size: 15.5px; }
-  .prose ul, .prose ol { margin: 0 0 18px 22px; color: var(--ink-soft); font-size: 15.5px; }
-  .prose li { margin-bottom: 8px; }
-  .prose blockquote { border-left: 3px solid var(--accent); background: var(--sand); padding: 14px 20px; border-radius: 0 10px 10px 0; margin: 20px 0; color: var(--navy); font-weight: 500; }
-  .prose a { color: var(--accent); font-weight: 600; text-decoration: underline; }
-  .prose .article-img { border-radius: 12px; margin: 20px 0; }
-  .cta-box { margin-top: 44px; background: var(--navy); color: #fff; border-radius: 16px; padding: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-  .cta-box h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; margin-bottom: 6px; }
-  .cta-box p { color: #CBD5E1; font-size: 14px; max-width: 480px; }
-  .cta-btn { background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; padding: 13px 24px; border-radius: 10px; white-space: nowrap; }
-  .cta-btn:hover { background: var(--accent-hover); }
-  .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; padding: 48px 0 72px; }
-  .post-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.16s ease, box-shadow 0.16s ease; }
-  .post-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(7,43,73,0.08); }
-  .post-card-img { height: 195px; background: var(--sand); overflow: hidden; }
-  .post-card-img img { width: 100%; height: 100%; object-fit: cover; }
-  .post-card-body { padding: 20px 22px; display: flex; flex-direction: column; flex: 1; }
-  .post-card h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: var(--navy); line-height: 1.32; margin-bottom: 10px; }
-  .post-card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; flex: 1; }
-  .post-card-foot { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted); padding-top: 12px; border-top: 1px solid #F1F5F9; }
-  .read-more { color: var(--navy); font-weight: 700; }
-  footer { background: var(--navy-deep); color: #94A3B8; padding: 34px 0 84px; font-size: 13px; }
-  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-  .footer-links a:hover { color: #fff; }
-  .float-zalo { position: fixed; right: 20px; bottom: 20px; z-index: 200; background: #0068FF; color: #fff; font-weight: 700; font-size: 14px; padding: 12px 20px; border-radius: 999px; box-shadow: 0 12px 28px rgba(0,104,255,0.42); border: 2px solid #fff; }
-  @media (max-width: 720px) { .nav-links { display: none; } }
-`;
-
-function renderHeader() {
+function renderSiteHeader(prefix = '', active = 'home') {
+  const a = (k) => active === k ? ' class="active"' : '';
   return `
-  <header>
-    <div class="container nav">
-      <a href="../index.html" class="brand">
-        <img src="../assets/logo.png" alt="Logo Vé Vui Chơi Đà Nẵng Hội An" />
-        <div>
-          <strong>Vé Vui Chơi Đà Nẵng – Hội An</strong>
-          <span>@vevuichoidananghoian</span>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <a href="${prefix}index.html" class="brand">
+          <img src="${prefix}assets/logo.png" alt="Logo Vé Vui Chơi Đà Nẵng Hội An" />
+          <div class="brand-name">
+            <strong>Vé Vui Chơi Đà Nẵng – Hội An</strong>
+            <span>Vé QR Chính Hãng · ${SOCIALS.handle}</span>
+          </div>
+        </a>
+
+        <div class="header-search">
+          <input id="siteSearchInput" data-prefix="${prefix}" type="search" placeholder="Tìm vé Bà Nà Hills, Núi Thần Tài, Ký Ức Hội An..." autocomplete="off" />
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <div id="siteSearchResults" class="search-results"></div>
         </div>
-      </a>
-      <nav class="nav-links">
-        <a href="../index.html#bang-gia">Bảng giá vé</a>
-        <a href="../index.html#lich-trinh">Lịch trình 3N2Đ</a>
-        <a href="index.html" style="color: var(--navy);">Cẩm nang</a>
-        <a href="../index.html#kenh-chinh-thuc">Mạng xã hội</a>
-      </nav>
-      <a href="https://zalo.me/0329327491" target="_blank" rel="noopener" class="btn-header">Zalo: 0329 327 491</a>
+
+        <div class="header-hotlines">
+          <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="hotline-item">
+            <small>Zalo tư vấn &amp; xuất vé 24/7</small>
+            <strong>${SOCIALS.phoneDisplay}</strong>
+          </a>
+          <div class="header-socials">
+            <a class="social-dot" href="${SOCIALS.facebook}" target="_blank" rel="noopener" title="Facebook Fanpage" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a class="social-dot" href="${SOCIALS.instagram}" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg>
+            </a>
+            <a class="social-dot" href="${SOCIALS.threads}" target="_blank" rel="noopener" title="Threads" aria-label="Threads">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+            </a>
+            <a class="social-dot" href="${SOCIALS.tiktok}" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <button id="hamburgerBtn" class="hamburger" aria-label="Mở menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="header-nav" aria-label="Điều hướng chính">
+      <div class="container header-nav-inner">
+        <ul class="nav-menu">
+          <li><a href="${prefix}index.html"${a('home')}>Trang chủ</a></li>
+          <li><a href="${prefix}ve-ba-na-hills.html"${a('ve-ba-na-hills')}>Bà Nà Hills</a></li>
+          <li><a href="${prefix}ve-nui-than-tai.html"${a('ve-nui-than-tai')}>Núi Thần Tài</a></li>
+          <li><a href="${prefix}ve-ky-uc-hoi-an.html"${a('ve-ky-uc-hoi-an')}>Ký Ức Hội An</a></li>
+          <li><a href="${prefix}ve-rung-dua-7-mau.html"${a('ve-rung-dua-7-mau')}>Rừng Dừa 7 Mẫu</a></li>
+          <li><a href="${prefix}ve-mikazuki-365.html"${a('ve-mikazuki-365')}>Mikazuki 365</a></li>
+          <li><a href="${prefix}blog/index.html"${a('blog')}>Cẩm nang</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="${prefix}lien-he.html" class="btn-nav-outline">Liên hệ</a>
+          <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-nav-amber">Đặt vé QR nhanh</a>
+        </div>
+      </div>
+    </nav>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="${prefix}index.html">Trang chủ</a>
+      <a href="${prefix}ve-ba-na-hills.html">Vé Sun World Bà Nà Hills</a>
+      <a href="${prefix}ve-nui-than-tai.html">Vé Suối Khoáng Núi Thần Tài</a>
+      <a href="${prefix}ve-ky-uc-hoi-an.html">Vé Show Ký Ức Hội An</a>
+      <a href="${prefix}ve-rung-dua-7-mau.html">Vé Thuyền Thúng Rừng Dừa 7 Mẫu</a>
+      <a href="${prefix}ve-mikazuki-365.html">Vé Công Viên Nước Mikazuki 365</a>
+      <a href="${prefix}blog/index.html">Cẩm nang du lịch (Blog)</a>
+      <a href="${prefix}lien-he.html">Liên hệ &amp; Mạng xã hội</a>
     </div>
   </header>`;
 }
 
-function renderFooter() {
+function renderSiteFooter(prefix = '') {
   return `
-  <footer>
-    <div class="container footer-inner">
-      <div>© 2026 <strong>Vé Vui Chơi Đà Nẵng – Hội An</strong> (@vevuichoidananghoian) • Zalo: 0329 327 491</div>
-      <div class="footer-links">
-        <a href="../index.html">Trang chủ</a>
-        <a href="index.html">Cẩm nang</a>
-        <a href="https://www.facebook.com/vevuichoidananghoian" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.instagram.com/vevuichoidananghoian" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.threads.net/@vevuichoidananghoian" target="_blank" rel="noopener">Threads</a>
-        <a href="https://www.tiktok.com/@vevuichoidananghoian" target="_blank" rel="noopener">TikTok</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="${prefix}index.html" class="brand" style="margin-bottom:14px;">
+            <img src="${prefix}assets/logo.png" alt="Logo" />
+            <div class="brand-name">
+              <strong style="color:#fff;">Vé Vui Chơi Đà Nẵng – Hội An</strong>
+              <span style="color:rgba(255,255,255,0.75);">${SOCIALS.handle}</span>
+            </div>
+          </a>
+          <p style="font-size:13.5px;margin-bottom:12px;">Hệ thống tư vấn lịch trình và cung cấp vé điện tử QR chính hãng giá đại lý ưu đãi tại Đà Nẵng &amp; Hội An. Xuất vé nhanh 3 phút, hỗ trợ tận tâm 24/7.</p>
+          <p style="font-size:13.5px;"><strong>Zalo / Hotline:</strong> <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" style="color:#fde047;font-weight:800;">${SOCIALS.phoneDisplay}</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Vé vui chơi Đà Nẵng</h4>
+          <ul>
+            <li><a href="${prefix}ve-ba-na-hills.html">Vé Sun World Bà Nà Hills</a></li>
+            <li><a href="${prefix}ve-nui-than-tai.html">Vé Suối Khoáng Núi Thần Tài</a></li>
+            <li><a href="${prefix}ve-mikazuki-365.html">Vé Công Viên Nước Mikazuki 365</a></li>
+            <li><a href="${prefix}index.html#bang-gia-tong">Bảng giá tổng hợp</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Vé vui chơi Hội An &amp; Cẩm nang</h4>
+          <ul>
+            <li><a href="${prefix}ve-ky-uc-hoi-an.html">Vé Show Ký Ức Hội An</a></li>
+            <li><a href="${prefix}ve-rung-dua-7-mau.html">Vé Thuyền Thúng Rừng Dừa 7 Mẫu</a></li>
+            <li><a href="${prefix}blog/index.html">Cẩm nang du lịch Đà Nẵng – Hội An</a></li>
+            <li><a href="${prefix}lien-he.html">Liên hệ &amp; Câu hỏi thường gặp</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hệ thống kênh chính thức</h4>
+          <ul>
+            <li><a href="${SOCIALS.zalo}" target="_blank" rel="noopener">Zalo: ${SOCIALS.phoneDisplay}</a></li>
+            <li><a href="${SOCIALS.facebook}" target="_blank" rel="noopener">Facebook: /vevuichoidananghoian</a></li>
+            <li><a href="${SOCIALS.instagram}" target="_blank" rel="noopener">Instagram: @vevuichoidananghoian</a></li>
+            <li><a href="${SOCIALS.threads}" target="_blank" rel="noopener">Threads: @vevuichoidananghoian</a></li>
+            <li><a href="${SOCIALS.tiktok}" target="_blank" rel="noopener">TikTok: @vevuichoidananghoian</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Vé Vui Chơi Đà Nẵng – Hội An (${SOCIALS.handle}). Vé QR chính hãng giá đại lý.</span>
+        <span>Hỗ trợ đặt vé &amp; lên lịch trình miễn phí mỗi ngày.</span>
       </div>
     </div>
   </footer>
-  <a href="https://zalo.me/0329327491" target="_blank" rel="noopener" class="float-zalo">Zalo: 0329 327 491</a>`;
+
+  <div class="float-actions">
+    <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="float-zalo-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Zalo: ${SOCIALS.phoneDisplay}
+    </a>
+  </div>
+
+  <div class="mobile-bottom-bar">
+    <a href="${SOCIALS.phoneHref}" class="m-btn m-call">Gọi ngay</a>
+    <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="m-btn m-zalo">Zalo</a>
+    <a href="${prefix}index.html#tu-van-nhanh" class="m-btn m-quote">Check giá ưu đãi</a>
+  </div>`;
 }
 
-// 1. Read all markdown files
-const files = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.md'));
-const posts = files.map(file => {
+function renderLeadForm(defaultDest = 'Sun World Bà Nà Hills', title = 'Lên lịch trình & Check giá miễn phí') {
+  const opts = [
+    'Sun World Bà Nà Hills',
+    'Suối Khoáng Nóng Núi Thần Tài',
+    'Show Ký Ức Hội An',
+    'Thuyền Thúng Rừng Dừa 7 Mẫu',
+    'Công Viên Nước Mikazuki 365',
+    'Combo nhiều điểm Đà Nẵng – Hội An'
+  ].map(o => `<option value="${o}"${o === defaultDest ? ' selected' : ''}>${o}</option>`).join('');
+
+  return `
+  <div class="lead-card" id="tu-van-nhanh">
+    <h2>${title}</h2>
+    <p class="sub">Nhận báo giá vé QR đại lý chính xác theo ngày đi trong 3 phút.</p>
+    <form class="js-zalo-form">
+      <div class="seg-pills">
+        <button type="button" class="seg-pill active">Gia đình</button>
+        <button type="button" class="seg-pill">Cặp đôi</button>
+        <button type="button" class="seg-pill">Nhóm bạn</button>
+        <button type="button" class="seg-pill">Công ty</button>
+      </div>
+      <div class="form-field">
+        <label>Chọn điểm vui chơi</label>
+        <select name="dest">${opts}</select>
+      </div>
+      <div class="form-field">
+        <label>Ngày dự kiến đi</label>
+        <input type="date" name="date" />
+      </div>
+      <div class="form-2col">
+        <div class="form-field">
+          <label>Người lớn</label>
+          <input type="number" name="adults" min="1" value="2" />
+        </div>
+        <div class="form-field">
+          <label>Trẻ em</label>
+          <input type="number" name="kids" min="0" value="0" />
+        </div>
+      </div>
+      <button type="submit" class="lead-submit">Gửi yêu cầu qua Zalo (${SOCIALS.phoneDisplay})</button>
+      <div class="toast-msg">Đã sao chép sẵn nội dung hỏi giá! Bạn chỉ cần bấm Dán (Paste) vào khung chat Zalo đang mở nhé.</div>
+      <div class="lead-foot">Hoặc nhắn trực tiếp Zalo: <strong>${SOCIALS.phoneDisplay}</strong> (24/7)</div>
+    </form>
+  </div>`;
+}
+
+function wrapPage({ title, description, prefix = '', active = 'home', schemaJson = '', bodyHtml }) {
+  return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:image" content="${prefix}assets/photos/bana-hd.jpg" />
+  <link rel="icon" type="image/png" href="${prefix}assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="${prefix}assets/style.css" />
+  ${prefix === '' ? '<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>' : ''}
+  ${schemaJson ? `<script type="application/ld+json">${schemaJson}</script>` : ''}
+</head>
+<body>
+  ${renderSiteHeader(prefix, active)}
+  <main>${bodyHtml}</main>
+  ${renderSiteFooter(prefix)}
+  <script src="${prefix}assets/app.js"></script>
+</body>
+</html>`;
+}
+
+// =========================================================================
+// 1. PARSE BLOG MARKDOWN FILES (content/blog/*.md)
+// =========================================================================
+const mdFiles = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.md'));
+const posts = mdFiles.map(file => {
   const raw = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8');
   const { data, body } = parseFrontmatter(raw);
   const slug = (data.slug || file.replace(/\.md$/, '')).trim();
+  const img = (data.image || '/assets/photos/bana-hd.jpg').replace(/^\//, '');
   return {
     slug,
     title: data.title || slug,
     date: data.date || '2026-12-30',
+    dateVi: formatDateVi(data.date || '2026-12-30'),
     category: data.category || 'Cẩm nang du lịch',
     description: data.description || '',
-    image: data.image || 'assets/bana.jpg',
-    body,
-    htmlBody: markdownToHtml(body)
+    image: img,
+    htmlBody: mdToHtml(body)
   };
-}).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+}).sort((a, b) => b.date.localeCompare(a.date));
 
-// 2. Generate individual static SEO HTML pages
+// Build blog/posts.json
+fs.writeFileSync(path.join(BLOG_OUT_DIR, 'posts.json'), JSON.stringify(posts.map(p => ({
+  slug: p.slug, title: p.title, date: p.date, dateVi: p.dateVi, category: p.category,
+  description: p.description, image: p.image, url: `blog/${p.slug}.html`
+})), null, 2), 'utf8');
+
+// Build each blog/<slug>.html
 for (const post of posts) {
-  const imgSrc = resolveImgPath(post.image, '../');
-  const canonicalUrl = `${SITE_URL}/blog/${post.slug}.html`;
   const schema = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: post.title, description: post.description, datePublished: post.date,
     author: { '@type': 'Organization', name: 'Vé Vui Chơi Đà Nẵng - Hội An' },
-    publisher: { '@type': 'Organization', name: 'Vé Vui Chơi Đà Nẵng - Hội An' },
-    mainEntityOfPage: canonicalUrl
+    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}.html`
   });
-
-  const postHtml = `<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(post.title)} | Vé Vui Chơi Đà Nẵng – Hội An</title>
-  <meta name="description" content="${escapeHtml(post.description)}" />
-  <meta property="og:locale" content="vi_VN" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="${escapeHtml(post.title)}" />
-  <meta property="og:description" content="${escapeHtml(post.description)}" />
-  <link rel="icon" type="image/png" href="../assets/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">${schema}</script>
-  <style>${SHARED_STYLES}</style>
-</head>
-<body>
-  ${renderHeader()}
-  <main>
-    <div class="page-hero">
-      <div class="narrow">
-        <div class="breadcrumb">
-          <a href="../index.html">Trang chủ</a><span>/</span>
-          <a href="index.html">Cẩm nang</a><span>/</span>
-          <span>${escapeHtml(post.category)}</span>
-        </div>
-        <div class="cat-pill">${escapeHtml(post.category)}</div>
+  const bodyHtml = `
+    <section class="detail-hero" style="min-height:300px;">
+      <img class="bg" src="../${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" />
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb"><a href="../index.html">Trang chủ</a> / <a href="index.html">Cẩm nang</a> / <span>${escapeHtml(post.category)}</span></div>
         <h1>${escapeHtml(post.title)}</h1>
-        <div class="meta-line">
-          <span>Ngày cập nhật: ${formatDateVi(post.date)}</span>
-          <span>Nguồn: @vevuichoidananghoian</span>
-        </div>
+        <p style="color:rgba(255,255,255,0.88);font-size:14px;">Cập nhật: ${post.dateVi} · ${SOCIALS.handle}</p>
       </div>
-    </div>
-
-    <article class="article-wrap">
-      <div class="narrow">
-        ${imgSrc ? `<img class="cover-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(post.title)}" />` : ''}
-        <div class="prose">
-          ${post.htmlBody}
-        </div>
-        <div class="cta-box">
+    </section>
+    <div class="container detail-layout">
+      <article style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;">
+        <img src="../${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" style="width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin-bottom:26px;" />
+        ${post.htmlBody}
+        <div class="amber-cta" style="margin-top:34px;padding:24px 26px;">
           <div>
-            <h3>Cần check giá vé QR ưu đãi theo ngày đi?</h3>
-            <p>Nhắn ngay Zalo kèm ngày tham quan &amp; số lượng khách để nhận giá đại lý tốt hơn mua tại cổng và xuất vé QR trong 3 phút.</p>
+            <h2 style="font-size:20px;">Đặt vé QR chính hãng rẻ hơn mua tại cổng</h2>
+            <p style="font-size:13.5px;">Nhắn Zalo kèm ngày đi &amp; số lượng người để nhận báo giá đại lý ưu đãi ngay.</p>
           </div>
-          <a href="https://zalo.me/0329327491" target="_blank" rel="noopener" class="cta-btn">Nhắn Zalo: 0329 327 491</a>
+          <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-navy">Zalo: ${SOCIALS.phoneDisplay}</a>
         </div>
-      </div>
-    </article>
-  </main>
-  ${renderFooter()}
-</body>
-</html>`;
-
-  fs.writeFileSync(path.join(BLOG_OUT_DIR, `${post.slug}.html`), postHtml, 'utf8');
+      </article>
+      <aside class="detail-sticky">
+        ${renderLeadForm('Sun World Bà Nà Hills', 'Check giá vé nhanh')}
+      </aside>
+    </div>`;
+  fs.writeFileSync(path.join(BLOG_OUT_DIR, `${post.slug}.html`), wrapPage({
+    title: `${post.title} | Vé Vui Chơi Đà Nẵng – Hội An`,
+    description: post.description, prefix: '../', active: 'blog', schemaJson: schema, bodyHtml
+  }), 'utf8');
 }
 
-// 3. Generate blog/index.html
-const cardsHtml = posts.map(post => {
-  const imgSrc = resolveImgPath(post.image, '../');
-  return `
-  <article class="post-card">
-    <a href="${post.slug}.html" class="post-card-img">
-      <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(post.title)}" loading="lazy" />
+// Build blog/index.html
+const blogListHtml = `
+  <section class="sec sec-ice" style="padding:44px 0;">
+    <div class="container">
+      <div class="sec-eyebrow">Cẩm nang &amp; Kinh nghiệm thực tế</div>
+      <h1 style="font-size:clamp(28px,3.6vw,38px);font-weight:900;color:var(--navy);margin-bottom:8px;">Kinh Nghiệm Du Lịch Đà Nẵng – Hội An</h1>
+      <p style="color:var(--muted);max-width:650px;">Mẹo chọn gói vé tiết kiệm, lịch trình tối ưu và những lưu ý quan trọng tại Bà Nà Hills, Núi Thần Tài, Ký Ức Hội An, Rừng Dừa 7 Mẫu và Mikazuki 365.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container">
+      <div class="blog-grid">
+        ${posts.map(p => `
+        <article class="blog-card">
+          <a href="${p.slug}.html" class="blog-thumb"><img src="../${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" /></a>
+          <div class="blog-body">
+            <div class="blog-meta">${escapeHtml(p.category)} · ${p.dateVi}</div>
+            <h3><a href="${p.slug}.html">${escapeHtml(p.title)}</a></h3>
+            <p>${escapeHtml(p.description)}</p>
+            <div class="blog-foot"><span>${SOCIALS.handle}</span><a href="${p.slug}.html">Đọc chi tiết →</a></div>
+          </div>
+        </article>`).join('')}
+      </div>
+    </div>
+  </section>`;
+fs.writeFileSync(path.join(BLOG_OUT_DIR, 'index.html'), wrapPage({
+  title: 'Cẩm Nang Du Lịch Đà Nẵng – Hội An | Vé Vui Chơi QR Giá Đại Lý',
+  description: 'Tổng hợp kinh nghiệm đi Bà Nà Hills, Núi Thần Tài, Show Ký Ức Hội An, Rừng Dừa 7 Mẫu và lịch trình Đà Nẵng – Hội An tiết kiệm nhất.',
+  prefix: '../', active: 'blog', bodyHtml: blogListHtml
+}), 'utf8');
+
+// =========================================================================
+// 2. BUILD 5 DEDICATED ATTRACTION DETAIL PAGES
+// =========================================================================
+for (const item of ATTRACTIONS) {
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Product',
+    name: item.title, description: item.seoDesc,
+    offers: { '@type': 'Offer', priceCurrency: 'VND', availability: 'https://schema.org/InStock', url: `${SITE_URL}/${item.slug}.html` }
+  });
+  const rows = item.packages.map(pkg => `
+    <tr>
+      <td><span class="pkg-t">${escapeHtml(pkg.name)}</span><span class="pkg-d">${escapeHtml(pkg.sub)}</span></td>
+      <td>${escapeHtml(pkg.target)}</td>
+      <td class="p-old">${escapeHtml(pkg.old)}</td>
+      <td class="p-new">${escapeHtml(pkg.deal)}</td>
+      <td><a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-table">Đặt Zalo</a></td>
+    </tr>`).join('');
+
+  const otherCards = ATTRACTIONS.filter(a => a.slug !== item.slug).slice(0, 4).map(a => `
+    <article class="ticket-card">
+      <a href="${a.slug}.html" class="ticket-thumb">
+        <img src="${a.heroImg}" alt="${escapeHtml(a.title)}" loading="lazy" />
+        <span class="ticket-tag">${escapeHtml(a.tag)}</span>
+      </a>
+      <div class="ticket-body">
+        <div class="ticket-loc">${escapeHtml(a.city)}</div>
+        <h3><a href="${a.slug}.html">${escapeHtml(a.title)}</a></h3>
+        <div class="ticket-price-row">
+          <div class="price-from"><small>Giá ưu đãi từ</small><strong>${a.priceFrom}</strong></div>
+          <a href="${a.slug}.html" class="btn-card-sm">Xem chi tiết</a>
+        </div>
+      </div>
+    </article>`).join('');
+
+  const detailBody = `
+    <section class="detail-hero">
+      <img class="bg" src="${item.heroImg}" alt="${escapeHtml(item.title)}" />
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="index.html#ve-ban-chay">Vé vui chơi ${escapeHtml(item.city)}</a> / <span>${escapeHtml(item.shortName)}</span></div>
+        <div class="hero-pill"><span class="dot"></span>${escapeHtml(item.tag)} · ${escapeHtml(item.saveBadge)}</div>
+        <h1>${escapeHtml(item.title)}</h1>
+        <p style="max-width:700px;color:rgba(255,255,255,0.92);font-size:15.5px;">${escapeHtml(item.summary)}</p>
+      </div>
+    </section>
+
+    <div class="container detail-layout">
+      <div>
+        <div class="info-box" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+          <div><small style="color:var(--blue);font-weight:800;">ĐỊA CHỈ / ĐIỂM ĐÓN</small><p style="font-size:14px;font-weight:600;margin-top:4px;">${escapeHtml(item.address)}</p></div>
+          <div><small style="color:var(--blue);font-weight:800;">GIỜ HOẠT ĐỘNG</small><p style="font-size:14px;font-weight:600;margin-top:4px;">${escapeHtml(item.hours)}</p></div>
+        </div>
+
+        <h2 style="font-size:22px;font-weight:900;color:var(--navy);margin-bottom:14px;">Bảng giá vé ${escapeHtml(item.shortName)} ưu đãi đại lý</h2>
+        <div class="table-card" style="margin-bottom:28px;">
+          <table>
+            <thead><tr><th>Gói dịch vụ</th><th>Đối tượng</th><th>Giá niêm yết</th><th>Giá ưu đãi tham khảo</th><th></th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+
+        <div class="info-box">
+          <h3>Lưu ý quan trọng trước khi đi ${escapeHtml(item.shortName)}</h3>
+          <ul>${item.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
+        </div>
+
+        <div style="margin-top:26px;">
+          <img src="${item.galleryImg}" alt="${escapeHtml(item.title)}" style="width:100%;height:320px;object-fit:cover;border-radius:14px;border:1px solid var(--border);" loading="lazy" />
+        </div>
+      </div>
+
+      <aside class="detail-sticky">
+        ${renderLeadForm(item.title.replace(/^Vé\s+/i, ''), `Đặt ${item.shortName} giá đại lý`)}
+      </aside>
+    </div>
+
+    <section class="sec sec-ice">
+      <div class="container">
+        <div class="sec-header">
+          <div><div class="sec-eyebrow">Kết hợp tiết kiệm hơn</div><h2>Các điểm vui chơi khác tại Đà Nẵng – Hội An</h2></div>
+          <a href="index.html#ve-ban-chay" class="btn-pill-outline">Xem tất cả 5 điểm →</a>
+        </div>
+        <div class="ticket-grid">${otherCards}</div>
+      </div>
+    </section>`;
+
+  fs.writeFileSync(path.join(__dirname, `${item.slug}.html`), wrapPage({
+    title: `${item.title} Giá Đại Lý | Vé QR Chính Hãng Đà Nẵng – Hội An`,
+    description: item.seoDesc, prefix: '', active: item.slug, schemaJson: schema, bodyHtml: detailBody
+  }), 'utf8');
+}
+
+// =========================================================================
+// 3. BUILD DEDICATED CONTACT & SOCIAL PAGE (lien-he.html)
+// =========================================================================
+const contactBody = `
+  <section class="sec sec-ice" style="padding:48px 0;">
+    <div class="container">
+      <div class="sec-eyebrow">Hỗ trợ nhanh 24/7</div>
+      <h1 style="font-size:clamp(28px,3.6vw,40px);font-weight:900;color:var(--navy);margin-bottom:8px;">Liên Hệ Đặt Vé &amp; Hệ Thống Kênh Chính Thức</h1>
+      <p style="color:var(--muted);max-width:650px;">Nhắn tin trực tiếp qua Zalo hoặc bất kỳ kênh chính thức <strong>${SOCIALS.handle}</strong> nào bên dưới để được check giá đại lý theo ngày đi và tư vấn lịch trình Đà Nẵng – Hội An miễn phí.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container detail-layout" style="padding:0;">
+      <div>
+        <div class="why-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-bottom:28px;">
+          <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="why-card">
+            <div class="why-icon" style="background:#e6f0ff;color:#0068ff;font-weight:900;">Zalo</div>
+            <h3>Zalo Đặt Vé Nhanh</h3>
+            <p><strong>${SOCIALS.phoneDisplay}</strong> — Phản hồi 2–3 phút, xuất vé QR trực tiếp.</p>
+          </a>
+          <a href="${SOCIALS.facebook}" target="_blank" rel="noopener" class="why-card">
+            <div class="why-icon">FB</div>
+            <h3>Facebook Fanpage</h3>
+            <p>fb.com/vevuichoidananghoian — Cập nhật ưu đãi &amp; review thực tế.</p>
+          </a>
+          <a href="${SOCIALS.instagram}" target="_blank" rel="noopener" class="why-card">
+            <div class="why-icon">IG</div>
+            <h3>Instagram</h3>
+            <p>@vevuichoidananghoian — Góc check-in đẹp &amp; mẹo đi chơi.</p>
+          </a>
+          <a href="${SOCIALS.threads}" target="_blank" rel="noopener" class="why-card">
+            <div class="why-icon">@</div>
+            <h3>Threads</h3>
+            <p>@vevuichoidananghoian — Hỏi đáp nhanh lịch trình &amp; giá vé.</p>
+          </a>
+          <a href="${SOCIALS.tiktok}" target="_blank" rel="noopener" class="why-card">
+            <div class="why-icon">TT</div>
+            <h3>TikTok</h3>
+            <p>@vevuichoidananghoian — Clip review nhanh 30s các khu vui chơi.</p>
+          </a>
+        </div>
+        <div class="info-box">
+          <h3>Cam kết khi đặt vé qua @vevuichoidananghoian</h3>
+          <ul>
+            <li>100% vé điện tử QR chính hãng, tới nơi quét thẳng qua cổng không xếp hàng.</li>
+            <li>Báo giá rõ ràng trước khi thanh toán, không phát sinh phụ phí ẩn.</li>
+            <li>Hỗ trợ tư vấn ghép lịch trình Đà Nẵng – Hội An hợp lý hoàn toàn miễn phí.</li>
+          </ul>
+        </div>
+      </div>
+      <aside>${renderLeadForm('Combo nhiều điểm Đà Nẵng – Hội An', 'Gửi yêu cầu báo giá nhanh')}</aside>
+    </div>
+  </section>`;
+
+fs.writeFileSync(path.join(__dirname, 'lien-he.html'), wrapPage({
+  title: 'Liên Hệ Đặt Vé QR Đà Nẵng – Hội An | Zalo 0329 327 491',
+  description: 'Liên hệ đặt vé vui chơi Đà Nẵng – Hội An giá đại lý qua Zalo 0329 327 491 hoặc hệ thống kênh chính thức @vevuichoidananghoian.',
+  prefix: '', active: 'contact', bodyHtml: contactBody
+}), 'utf8');
+
+// =========================================================================
+// 4. BUILD RICH FULL-SCALE OTA HOMEPAGE (index.html)
+// =========================================================================
+const homeSchema = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'TravelAgency',
+  name: 'Vé Vui Chơi Đà Nẵng - Hội An',
+  telephone: '+84329327491', areaServed: ['Đà Nẵng', 'Hội An'],
+  sameAs: [SOCIALS.facebook, SOCIALS.instagram, SOCIALS.threads, SOCIALS.tiktok]
+});
+
+const bestSellerCards = ATTRACTIONS.map(a => `
+  <article class="ticket-card">
+    <a href="${a.slug}.html" class="ticket-thumb">
+      <img src="${a.heroImg}" alt="${escapeHtml(a.title)}" loading="lazy" />
+      <span class="ticket-tag">${escapeHtml(a.tag)}</span>
+      <span class="ticket-save">${escapeHtml(a.saveBadge)}</span>
     </a>
-    <div class="post-card-body">
-      <div class="cat-pill">${escapeHtml(post.category)}</div>
-      <h2><a href="${post.slug}.html">${escapeHtml(post.title)}</a></h2>
-      <p>${escapeHtml(post.description)}</p>
-      <div class="post-card-foot">
-        <span>${formatDateVi(post.date)}</span>
-        <a href="${post.slug}.html" class="read-more">Đọc chi tiết →</a>
+    <div class="ticket-body">
+      <div class="ticket-loc">${escapeHtml(a.city)}</div>
+      <h3><a href="${a.slug}.html">${escapeHtml(a.title)}</a></h3>
+      <p class="ticket-meta">${escapeHtml(a.summary.slice(0, 96))}...</p>
+      <div class="ticket-price-row">
+        <div class="price-from">
+          <small>Giá ưu đãi từ</small>
+          <span class="old">${a.priceOld}</span><strong>${a.priceFrom}</strong>
+        </div>
+        <a href="${a.slug}.html" class="btn-card-sm">Xem bảng giá</a>
+      </div>
+    </div>
+  </article>`).join('') + `
+  <article class="ticket-card">
+    <a href="lien-he.html" class="ticket-thumb">
+      <img src="assets/photos/hoian-day-hd.jpg" alt="Combo nhiều điểm Đà Nẵng Hội An" loading="lazy" />
+      <span class="ticket-tag">Combo tiết kiệm · Nhóm &amp; Gia đình</span>
+      <span class="ticket-save">Giảm thêm khi đặt gộp</span>
+    </a>
+    <div class="ticket-body">
+      <div class="ticket-loc">Đà Nẵng – Hội An</div>
+      <h3><a href="lien-he.html">Combo Đặt Gộp 2–3 Điểm Vui Chơi</a></h3>
+      <p class="ticket-meta">Kết hợp Bà Nà Hills + Núi Thần Tài + Ký Ức Hội An / Rừng Dừa 7 Mẫu — tặng lịch trình 3N2Đ chi tiết.</p>
+      <div class="ticket-price-row">
+        <div class="price-from">
+          <small>Nhóm từ 4 khách</small>
+          <strong>Ưu đãi riêng</strong>
+        </div>
+        <a href="lien-he.html" class="btn-card-sm">Nhận báo giá</a>
       </div>
     </div>
   </article>`;
-}).join('\n');
 
-const blogIndexHtml = `<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cẩm Nang Du Lịch Đà Nẵng – Hội An | Kinh Nghiệm &amp; Mẹo Mua Vé Tiết Kiệm</title>
-  <meta name="description" content="Tổng hợp kinh nghiệm đi Bà Nà Hills, Núi Thần Tài, Show Ký Ức Hội An, Rừng Dừa 7 Mẫu và lịch trình Đà Nẵng - Hội An tối ưu chi phí." />
-  <link rel="icon" type="image/png" href="../assets/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>${SHARED_STYLES}</style>
-</head>
-<body>
-  ${renderHeader()}
-  <main>
-    <div class="page-hero">
-      <div class="container">
-        <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>/</span><span>Cẩm nang du lịch</span></div>
-        <div class="cat-pill">Cẩm nang &amp; Kinh nghiệm thực tế</div>
-        <h1>Kinh Nghiệm Du Lịch Đà Nẵng – Hội An</h1>
-        <p style="color: var(--ink-soft); max-width: 640px;">Chia sẻ mẹo chọn gói vé tiết kiệm, lịch trình tối ưu và những lưu ý quan trọng trước khi đến các điểm vui chơi nổi tiếng tại Đà Nẵng – Hội An.</p>
+const pricingTabBtns = ATTRACTIONS.map((a, i) => `<button type="button" class="filter-pill${i === 0 ? ' active' : ''}" data-target="pane-${a.slug}">${escapeHtml(a.shortName)}</button>`).join('');
+const pricingTabPanes = ATTRACTIONS.map((a, i) => `
+  <div id="pane-${a.slug}" class="tab-pane${i === 0 ? ' active' : ''}">
+    <div class="table-card">
+      <table>
+        <thead><tr><th>Gói dịch vụ — ${escapeHtml(a.shortName)}</th><th>Đối tượng</th><th>Giá niêm yết</th><th>Giá ưu đãi tham khảo</th><th></th></tr></thead>
+        <tbody>
+          ${a.packages.slice(0, 6).map(pkg => `
+          <tr>
+            <td><span class="pkg-t">${escapeHtml(pkg.name)}</span><span class="pkg-d">${escapeHtml(pkg.sub)}</span></td>
+            <td>${escapeHtml(pkg.target)}</td>
+            <td class="p-old">${escapeHtml(pkg.old)}</td>
+            <td class="p-new">${escapeHtml(pkg.deal)}</td>
+            <td><a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-table">Đặt Zalo</a></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <span style="font-size:13px;color:var(--muted);">Giá thay đổi theo ngày cuối tuần / Lễ Tết — nhắn Zalo để nhận giá chính xác nhất.</span>
+      <a href="${a.slug}.html" style="font-size:13.5px;font-weight:800;color:var(--blue);">Xem trang chi tiết &amp; lưu ý ${escapeHtml(a.shortName)} →</a>
+    </div>
+  </div>`).join('');
+
+const homeBlogCards = posts.slice(0, 3).map(p => `
+  <article class="blog-card">
+    <a href="blog/${p.slug}.html" class="blog-thumb"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" /></a>
+    <div class="blog-body">
+      <div class="blog-meta">${escapeHtml(p.category)} · ${p.dateVi}</div>
+      <h3><a href="blog/${p.slug}.html">${escapeHtml(p.title)}</a></h3>
+      <p>${escapeHtml(p.description)}</p>
+      <div class="blog-foot"><span>${SOCIALS.handle}</span><a href="blog/${p.slug}.html">Đọc chi tiết →</a></div>
+    </div>
+  </article>`).join('');
+
+const homeBody = `
+  <!-- 1. HERO CAROUSEL + FLOATING CONSULTATION CARD -->
+  <section class="hero-ota">
+    <div class="hero-slides">
+      <div class="hero-slide active"><img src="assets/photos/bana-hd.jpg" alt="Cầu Vàng Sun World Bà Nà Hills Đà Nẵng" /></div>
+      <div class="hero-slide"><img src="assets/photos/hoian-night-hd.jpg" alt="Phố cổ Hội An rực rỡ đèn lồng ban đêm" /></div>
+      <div class="hero-slide"><img src="assets/photos/dragon-hd.jpg" alt="Cầu Rồng thành phố Đà Nẵng" /></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="hero-pill"><span class="dot"></span>Hệ thống vé QR chính hãng · Đà Nẵng – Hội An</div>
+        <h1>Đặt Vé Vui Chơi <span>Đà Nẵng – Hội An</span> Giá Đại Lý Ưu Đãi</h1>
+        <p>Tiết kiệm ngay 30k–80k/vé so với mua tại cổng cho Sun World Bà Nà Hills, Núi Thần Tài, Show Ký Ức Hội An, Rừng Dừa 7 Mẫu và Mikazuki 365. Nhận mã QR qua Zalo trong 3 phút.</p>
+        <div class="hero-btns">
+          <a href="#ve-ban-chay" class="btn-amber">Xem 5 điểm bán chạy</a>
+          <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-glass">Tư vấn Zalo miễn phí</a>
+        </div>
+        <div class="hero-dots" aria-label="Chuyển ảnh nền">
+          <button class="hero-dot active" aria-label="Slide 1"></button>
+          <button class="hero-dot" aria-label="Slide 2"></button>
+          <button class="hero-dot" aria-label="Slide 3"></button>
+        </div>
+      </div>
+      ${renderLeadForm('Sun World Bà Nà Hills', 'Lên lịch trình & Check giá miễn phí')}
+    </div>
+  </section>
+
+  <!-- 2. TRUST RATING & PARTNER STRIP -->
+  <div class="trust-bar">
+    <div class="container trust-inner">
+      <div class="trust-badges">
+        <div class="t-badge"><span class="star">★★★★★</span> Vé QR chính hãng <small>· Quét thẳng qua cổng</small></div>
+        <div class="t-badge"><span class="star">⚡</span> Xuất vé 3 phút <small>· Nhận ngay qua Zalo</small></div>
+        <div class="t-badge"><span class="star">✓</span> Giá đại lý ưu đãi <small>· Rẻ hơn tại cổng</small></div>
+      </div>
+      <div class="partner-strip">
+        <span>Khu vui chơi hỗ trợ:</span>
+        <span class="partner-chip">Sun World</span>
+        <span class="partner-chip">Núi Thần Tài</span>
+        <span class="partner-chip">Ký Ức Hội An</span>
+        <span class="partner-chip">Mikazuki 365</span>
       </div>
     </div>
+  </div>
+
+  <!-- 3. BEST-SELLING QR TICKETS (5 CARDS WITH DEDICATED PAGES) -->
+  <section id="ve-ban-chay" class="sec sec-ice">
     <div class="container">
-      <div class="blog-grid">
-        ${cardsHtml}
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">Vé vui chơi bán chạy</div>
+          <h2>5 Điểm Vui Chơi Hot Nhất Đà Nẵng – Hội An</h2>
+          <p>Bấm vào từng điểm để xem đầy đủ bảng giá, dịch vụ bao gồm và lưu ý thực tế trước khi đi.</p>
+        </div>
+        <a href="#bang-gia-tong" class="btn-pill-outline">So sánh bảng giá nhanh ↓</a>
+      </div>
+      <div class="ticket-grid">${bestSellerCards}</div>
+    </div>
+  </section>
+
+  <!-- 4. TRAVELER SEGMENTS (BẠN ĐI CÙNG AI?) -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">Gợi ý chọn gói thông minh</div>
+          <h2>Bạn Đi Đà Nẵng – Hội An Cùng Ai?</h2>
+          <p>Chọn đúng combo phù hợp với nhóm khách giúp tiết kiệm thời gian di chuyển và tối ưu chi phí nhất.</p>
+        </div>
+      </div>
+      <div class="segment-grid">
+        <a href="ve-nui-than-tai.html" class="segment-card">
+          <img src="assets/photos/beach-hd.jpg" alt="Du lịch gia đình Đà Nẵng" loading="lazy" />
+          <div class="segment-info"><h3>Gia đình có trẻ nhỏ</h3><p>Gợi ý: Núi Thần Tài Tích Lộc + Mikazuki 365 + Bà Nà Combo Buffet</p></div>
+        </a>
+        <a href="ve-ky-uc-hoi-an.html" class="segment-card">
+          <img src="assets/photos/hoian-night-hd.jpg" alt="Du lịch cặp đôi Hội An" loading="lazy" />
+          <div class="segment-info"><h3>Cặp đôi, nghỉ dưỡng</h3><p>Gợi ý: Bà Nà by Night + Tắm bùn Núi Thần Tài + Show Ký Ức Hội An</p></div>
+        </a>
+        <a href="ve-rung-dua-7-mau.html" class="segment-card">
+          <img src="assets/photos/basket-hd.jpg" alt="Nhóm bạn trẻ đi Rừng Dừa 7 Mẫu" loading="lazy" />
+          <div class="segment-info"><h3>Nhóm bạn trẻ</h3><p>Gợi ý: Bà Nà FIRST 18–25 + Rừng Dừa 7 Mẫu + Show Ký Ức Hội An</p></div>
+        </a>
+        <a href="lien-he.html" class="segment-card">
+          <img src="assets/photos/bana2-hd.jpg" alt="Khách đoàn công ty Bà Nà Hills" loading="lazy" />
+          <div class="segment-info"><h3>Nhóm đông, Công ty</h3><p>Đặt gộp từ 5+ khách nhận chiết khấu đoàn &amp; hỗ trợ xuất vé nhanh</p></div>
+        </a>
       </div>
     </div>
-  </main>
-  ${renderFooter()}
-</body>
-</html>`;
+  </section>
 
-fs.writeFileSync(path.join(BLOG_OUT_DIR, 'index.html'), blogIndexHtml, 'utf8');
+  <!-- 5. INTERACTIVE FULL PRICING TABLE -->
+  <section id="bang-gia-tong" class="sec sec-ice">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">Bảng giá minh bạch</div>
+          <h2>Tra Cứu Nhanh Bảng Giá 5 Khu Vui Chơi</h2>
+          <p>Chọn khu vui chơi bên dưới để so sánh giá niêm yết tại cổng và giá đại lý ưu đãi.</p>
+        </div>
+      </div>
+      <div class="filter-pills" data-tab-group="homePriceTabs">${pricingTabBtns}</div>
+      <div id="homePriceTabs">${pricingTabPanes}</div>
+    </div>
+  </section>
 
-// 4. Write blog/posts.json & statically inject latest 3 cards into index.html (for 100% SEO & local preview)
-const postsFeed = posts.map(({ slug, title, date, category, description, image }) => ({
-  slug,
-  title,
-  date,
-  dateVi: formatDateVi(date),
-  category,
-  description,
-  image: image.startsWith('/') ? image.slice(1) : image,
-  url: `blog/${slug}.html`
-}));
-fs.writeFileSync(path.join(BLOG_OUT_DIR, 'posts.json'), JSON.stringify(postsFeed, null, 2), 'utf8');
+  <!-- 6. WHY CHOOSE US (KPI BAR + 6 FEATURE CARDS) -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">Vì sao chọn @vevuichoidananghoian</div>
+          <h2>Đặt Vé QR Chính Hãng — Tiết Kiệm &amp; An Tâm Tuyệt Đối</h2>
+        </div>
+      </div>
+      <div class="kpi-bar">
+        <div class="kpi-item"><strong>3 phút</strong><span>Xuất mã QR qua Zalo</span></div>
+        <div class="kpi-item"><strong>5 điểm hot</strong><span>Đà Nẵng &amp; Hội An</span></div>
+        <div class="kpi-item"><strong>30k–80k</strong><span>Tiết kiệm mỗi vé</span></div>
+        <div class="kpi-item"><strong>24/7</strong><span>Hỗ trợ trước &amp; trong chuyến đi</span></div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">QR</div><h3>Vé QR vào cổng nhanh</h3><p>Quét thẳng mã QR trên điện thoại tại cổng kiểm soát, bỏ qua cảnh xếp hàng nắng nôi mua vé giấy.</p></div>
+        <div class="why-card"><div class="why-icon">₫</div><h3>Giá đại lý rõ ràng</h3><p>Báo giá trọn gói chính xác theo ngày đi trước khi thanh toán, rẻ hơn mua lẻ trực tiếp tại cổng.</p></div>
+        <div class="why-card"><div class="why-icon">✓</div><h3>Tư vấn chọn gói thật tâm</h3><p>Chỉ rõ gói nào đáng tiền, lưu ý điều kiện CCCD địa phương, chiều cao trẻ em, giờ mở cửa để bạn không mất tiền oan.</p></div>
+        <div class="why-card"><div class="why-icon">★</div><h3>Lên lịch trình 3N2Đ miễn phí</h3><p>Hỗ trợ sắp xếp tuyến đường Đà Nẵng – Hội An hợp lý để đi trọn điểm hot mà không bị ngược đường.</p></div>
+        <div class="why-card"><div class="why-icon">⚡</div><h3>Xác nhận nhanh trong ngày</h3><p>Cần đi gấp vẫn hỗ trợ kiểm tra vé và xuất mã QR ngay trong 3 phút sau khi xác nhận.</p></div>
+        <div class="why-card"><div class="why-icon">@</div><h3>Hệ sinh thái minh bạch</h3><p>Đồng bộ đầy đủ trên Facebook, Instagram, Threads, TikTok và Zalo ${SOCIALS.phoneDisplay}.</p></div>
+      </div>
+    </div>
+  </section>
 
-const indexPath = path.join(__dirname, 'index.html');
-if (fs.existsSync(indexPath)) {
-  const homeCardsHtml = postsFeed.slice(0, 3).map(p => `
-          <article class="blog-card">
-            <a href="${p.url}" class="blog-card-thumb"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" /></a>
-            <div class="blog-card-body">
-              <div class="blog-cat">${escapeHtml(p.category)}</div>
-              <h3><a href="${p.url}">${escapeHtml(p.title)}</a></h3>
-              <p>${escapeHtml(p.description)}</p>
-              <div class="blog-card-foot">
-                <span>${escapeHtml(p.dateVi)}</span>
-                <a href="${p.url}">Đọc chi tiết →</a>
-              </div>
-            </div>
-          </article>`).join('\n');
-  let indexHtml = fs.readFileSync(indexPath, 'utf8');
-  indexHtml = indexHtml.replace(
-    /<!-- BLOG_CARDS_START -->[\s\S]*?<!-- BLOG_CARDS_END -->/,
-    `<!-- BLOG_CARDS_START -->\n${homeCardsHtml}\n        <!-- BLOG_CARDS_END -->`
-  );
-  fs.writeFileSync(indexPath, indexHtml, 'utf8');
-}
+  <!-- 7. TRAVEL GUIDE / BLOG SECTION (AUTO-UPDATED BY DECAP CMS) -->
+  <section class="sec sec-ice">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">Cẩm nang du lịch</div>
+          <h2>Chuẩn Bị Cho Chuyến Đi Đà Nẵng – Hội An</h2>
+          <p>Kinh nghiệm chọn gói vé tiết kiệm và lịch trình thực tế mới cập nhật.</p>
+        </div>
+        <a href="blog/index.html" class="btn-pill-outline">Đọc thêm cẩm nang →</a>
+      </div>
+      <div class="blog-grid">${homeBlogCards}</div>
+    </div>
+  </section>
 
-// 5. Auto-update sitemap.xml
-const sitemapUrls = [
-  `  <url><loc>${SITE_URL}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>`,
-  `  <url><loc>${SITE_URL}/blog/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>`,
-  ...posts.map(p => `  <url><loc>${SITE_URL}/blog/${p.slug}.html</loc><lastmod>${p.date}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`)
-].join('\n');
+  <!-- 8. AMBER CTA BANNER -->
+  <section class="sec">
+    <div class="container">
+      <div class="amber-cta">
+        <div>
+          <h2>Đi nhóm từ 5 người hoặc cần lên lịch trình riêng?</h2>
+          <p>Nhắn ngay Zalo <strong>${SOCIALS.phoneDisplay}</strong> để nhận báo giá gộp nhiều điểm ưu đãi sâu hơn và được tư vấn khung giờ đi đẹp nhất.</p>
+        </div>
+        <div class="amber-btns">
+          <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-navy">Nhắn Zalo ngay</a>
+          <a href="lien-he.html" class="btn-white-outline">Xem tất cả kênh Social</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+fs.writeFileSync(path.join(__dirname, 'index.html'), wrapPage({
+  title: 'Vé Vui Chơi Đà Nẵng – Hội An | Vé QR Chính Hãng Giá Đại Lý',
+  description: 'Đặt vé vui chơi QR chính hãng Đà Nẵng – Hội An giá đại lý: Sun World Bà Nà Hills, Núi Thần Tài, Show Ký Ức Hội An, Rừng Dừa 7 Mẫu, Mikazuki 365. Xuất nhanh 3 phút qua Zalo 0329 327 491.',
+  prefix: '', active: 'home', schemaJson: homeSchema, bodyHtml: homeBody
+}), 'utf8');
+
+// =========================================================================
+// 5. AUTO-UPDATE SITEMAP.XML (ALL PAGES + BLOG POSTS)
+// =========================================================================
+const sitemapEntries = [
+  { loc: `${SITE_URL}/`, prio: '1.0', freq: 'weekly' },
+  ...ATTRACTIONS.map(a => ({ loc: `${SITE_URL}/${a.slug}.html`, prio: '0.9', freq: 'weekly' })),
+  { loc: `${SITE_URL}/lien-he.html`, prio: '0.8', freq: 'monthly' },
+  { loc: `${SITE_URL}/blog/`, prio: '0.9', freq: 'weekly' },
+  ...posts.map(p => ({ loc: `${SITE_URL}/blog/${p.slug}.html`, prio: '0.8', freq: 'monthly', lastmod: p.date }))
+];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls}
+${sitemapEntries.map(u => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}<changefreq>${u.freq}</changefreq><priority>${u.prio}</priority></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml, 'utf8');
 
-console.log(`Built ${posts.length} blog post(s), blog/index.html, blog/posts.json, and sitemap.xml.`);
+console.log(`Built full OTA site: index.html + ${ATTRACTIONS.length} detail pages + lien-he.html + ${posts.length} blog posts + sitemap.xml`);

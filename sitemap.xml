@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vevuichoidananghoian.netlify.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/ve-ba-na-hills.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/ve-nui-than-tai.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/ve-ky-uc-hoi-an.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/ve-rung-dua-7-mau.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/ve-mikazuki-365.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/lien-he.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/blog/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/blog/kinh-nghiem-di-ba-na-hills-nen-mua-ve-le-hay-combo-buffet.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/blog/di-nui-than-tai-da-nang-chon-goi-nao-tiet-kiem-nhat.html</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>

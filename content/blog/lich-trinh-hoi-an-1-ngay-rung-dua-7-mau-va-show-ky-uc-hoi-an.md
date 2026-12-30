@@ -4,7 +4,7 @@ slug: "lich-trinh-hoi-an-1-ngay-rung-dua-7-mau-va-show-ky-uc-hoi-an"
 date: "2026-12-28"
 category: "Hội An"
 description: "Gợi ý lịch trình đi Hội An từ Đà Nẵng trong 1 buổi chiều tối cực hợp lý: đi thuyền thúng Rừng Dừa 7 Mẫu, dạo Phố Cổ và xem Show thực cảnh Ký Ức Hội An."
-image: "/assets/bana.jpg"
+image: "/assets/photos/hoian-night-hd.jpg"
 ---
 
 ## 1. Khung giờ đẹp nhất để đi Hội An từ Đà Nẵng
