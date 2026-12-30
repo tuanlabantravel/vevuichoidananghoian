@@ -203,11 +203,26 @@ function mdToHtml(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   let out = [], inUl = false, inOl = false;
   const close = () => { if (inUl) { out.push('</ul>'); inUl = false; } if (inOl) { out.push('</ol>'); inOl = false; } };
-  for (const raw of lines) {
-    const line = raw.trim();
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
     if (!line) { close(); continue; }
-    if (line.startsWith('### ')) { close(); out.push(`<h3 style="font-size:19px;font-weight:800;color:var(--navy);margin:24px 0 8px;">${inlineMd(line.slice(4))}</h3>`); }
-    else if (line.startsWith('## ')) { close(); out.push(`<h2 style="font-size:24px;font-weight:900;color:var(--navy);margin:32px 0 12px;">${inlineMd(line.slice(3))}</h2>`); }
+    // Markdown table support (| A | B |)
+    if (line.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+      close();
+      const splitRow = (r) => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const headers = splitRow(line);
+      i += 2; // skip separator row
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        rows.push(splitRow(lines[i].trim()));
+        i++;
+      }
+      i--; // step back for outer loop
+      out.push(`<div class="table-card" style="margin:20px 0;"><table><thead><tr>${headers.map(h => `<th>${inlineMd(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inlineMd(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
+    if (line.startsWith('### ')) { close(); out.push(`<h3 style="font-size:18.5px;font-weight:800;color:var(--navy);margin:22px 0 8px;">${inlineMd(line.slice(4))}</h3>`); }
+    else if (line.startsWith('## ')) { close(); out.push(`<h2 style="font-size:23px;font-weight:900;color:var(--navy);margin:32px 0 12px;">${inlineMd(line.slice(3))}</h2>`); }
     else if (line.startsWith('> ')) { close(); out.push(`<blockquote style="border-left:4px solid var(--amber);background:var(--ice);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0;color:var(--navy);font-weight:600;">${inlineMd(line.slice(2))}</blockquote>`); }
     else if (/^[-*]\s+/.test(line)) { if (inOl) { out.push('</ol>'); inOl = false; } if (!inUl) { out.push('<ul style="margin:0 0 16px 22px;">'); inUl = true; } out.push(`<li style="margin-bottom:6px;">${inlineMd(line.replace(/^[-*]\s+/, ''))}</li>`); }
     else if (/^\d+\.\s+/.test(line)) { if (inUl) { out.push('</ul>'); inUl = false; } if (!inOl) { out.push('<ol style="margin:0 0 16px 22px;">'); inOl = true; } out.push(`<li style="margin-bottom:6px;">${inlineMd(line.replace(/^\d+\.\s+/, ''))}</li>`); }
@@ -215,6 +230,23 @@ function mdToHtml(md) {
   }
   close();
   return out.join('\n');
+}
+
+function extractFaqSchema(md) {
+  const idx = md.search(/^##\s+.*(câu hỏi thường gặp|faq)/im);
+  if (idx === -1) return null;
+  const faqPart = md.slice(idx);
+  const items = [];
+  const regex = /^###\s+(.+)\n+([\s\S]*?)(?=\n###\s+|\n##\s+|$)/gm;
+  let m;
+  while ((m = regex.exec(faqPart)) !== null) {
+    const q = m[1].trim();
+    const a = m[2].replace(/\*\*|\*/g, '').replace(/\n+/g, ' ').trim();
+    if (q && a) {
+      items.push({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } });
+    }
+  }
+  return items.length ? { '@type': 'FAQPage', mainEntity: items } : null;
 }
 
 function formatDateVi(iso) {
@@ -464,6 +496,7 @@ const posts = mdFiles.map(file => {
     category: data.category || 'Cẩm nang du lịch',
     description: data.description || '',
     image: img,
+    rawBody: body,
     htmlBody: mdToHtml(body)
   };
 }).sort((a, b) => b.date.localeCompare(a.date));
@@ -476,12 +509,15 @@ fs.writeFileSync(path.join(BLOG_OUT_DIR, 'posts.json'), JSON.stringify(posts.map
 
 // Build each blog/<slug>.html
 for (const post of posts) {
-  const schema = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'Article',
+  const graph = [{
+    '@type': 'Article',
     headline: post.title, description: post.description, datePublished: post.date,
     author: { '@type': 'Organization', name: 'Vé Vui Chơi Đà Nẵng - Hội An' },
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}.html`
-  });
+  }];
+  const faqSchema = extractFaqSchema(post.rawBody);
+  if (faqSchema) graph.push(faqSchema);
+  const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   const bodyHtml = `
     <section class="detail-hero" style="min-height:300px;">
       <img class="bg" src="../${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" />
