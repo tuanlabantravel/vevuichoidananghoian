@@ -199,37 +199,67 @@ function inlineMd(text) {
   return s;
 }
 
+function slugifyHeading(str) {
+  return String(str)
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 function mdToHtml(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
-  let out = [], inUl = false, inOl = false;
+  let out = [], toc = [], inUl = false, inOl = false;
   const close = () => { if (inUl) { out.push('</ul>'); inUl = false; } if (inOl) { out.push('</ol>'); inOl = false; } };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) { close(); continue; }
+    // Standalone image -> SEO figure + figcaption
+    const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      close();
+      const alt = escapeHtml(imgMatch[1]);
+      let src = imgMatch[2].trim();
+      if (src.startsWith('/')) src = '..' + src;
+      out.push(`<figure style="margin:24px 0;"><img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" style="width:100%;max-height:460px;object-fit:cover;border-radius:12px;border:1px solid var(--border);" /><figcaption style="text-align:center;font-size:13px;color:var(--muted);margin-top:8px;font-style:italic;">${alt}</figcaption></figure>`);
+      continue;
+    }
     // Markdown table support (| A | B |)
     if (line.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
       close();
       const splitRow = (r) => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
       const headers = splitRow(line);
-      i += 2; // skip separator row
+      i += 2;
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) {
         rows.push(splitRow(lines[i].trim()));
         i++;
       }
-      i--; // step back for outer loop
+      i--;
       out.push(`<div class="table-card" style="margin:20px 0;"><table><thead><tr>${headers.map(h => `<th>${inlineMd(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inlineMd(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
     if (line.startsWith('### ')) { close(); out.push(`<h3 style="font-size:18.5px;font-weight:800;color:var(--navy);margin:22px 0 8px;">${inlineMd(line.slice(4))}</h3>`); }
-    else if (line.startsWith('## ')) { close(); out.push(`<h2 style="font-size:23px;font-weight:900;color:var(--navy);margin:32px 0 12px;">${inlineMd(line.slice(3))}</h2>`); }
+    else if (line.startsWith('## ')) {
+      close();
+      const text = line.slice(3).trim();
+      const id = slugifyHeading(text);
+      toc.push({ id, text });
+      out.push(`<h2 id="${id}" style="font-size:23px;font-weight:900;color:var(--navy);margin:34px 0 12px;scroll-margin-top:135px;">${inlineMd(text)}</h2>`);
+    }
     else if (line.startsWith('> ')) { close(); out.push(`<blockquote style="border-left:4px solid var(--amber);background:var(--ice);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0;color:var(--navy);font-weight:600;">${inlineMd(line.slice(2))}</blockquote>`); }
     else if (/^[-*]\s+/.test(line)) { if (inOl) { out.push('</ol>'); inOl = false; } if (!inUl) { out.push('<ul style="margin:0 0 16px 22px;">'); inUl = true; } out.push(`<li style="margin-bottom:6px;">${inlineMd(line.replace(/^[-*]\s+/, ''))}</li>`); }
     else if (/^\d+\.\s+/.test(line)) { if (inUl) { out.push('</ul>'); inUl = false; } if (!inOl) { out.push('<ol style="margin:0 0 16px 22px;">'); inOl = true; } out.push(`<li style="margin-bottom:6px;">${inlineMd(line.replace(/^\d+\.\s+/, ''))}</li>`); }
     else { close(); out.push(`<p style="margin-bottom:15px;color:var(--text);font-size:15.5px;">${inlineMd(line)}</p>`); }
   }
   close();
-  return out.join('\n');
+  const tocHtml = toc.length >= 3 ? `
+    <nav aria-label="Mục lục bài viết" style="background:var(--ice);border:1px solid #d5e7f7;border-radius:14px;padding:18px 22px;margin-bottom:26px;">
+      <strong style="display:block;font-size:15px;color:var(--navy);margin-bottom:10px;">Mục lục nội dung chính</strong>
+      <ol style="margin-left:20px;font-size:14px;line-height:1.85;color:var(--blue);font-weight:600;">
+        ${toc.map(t => `<li><a href="#${t.id}">${escapeHtml(t.text)}</a></li>`).join('')}
+      </ol>
+    </nav>` : '';
+  return tocHtml + out.join('\n');
 }
 
 function extractFaqSchema(md) {
@@ -520,20 +550,29 @@ for (const post of posts) {
   const faqSchema = extractFaqSchema(post.rawBody);
   if (faqSchema) graph.push(faqSchema);
   const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  const wordCount = (post.rawBody || '').split(/\s+/).filter(Boolean).length;
+  const readMins = Math.max(2, Math.round(wordCount / 220));
   const bodyHtml = `
     <section class="detail-hero" style="min-height:300px;">
       <img class="bg" src="../${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" />
       <div class="container detail-hero-inner">
         <div class="breadcrumb"><a href="../index.html">Trang chủ</a> / <a href="index.html">Cẩm nang</a> / <span>${escapeHtml(post.category)}</span></div>
         <h1>${escapeHtml(post.title)}</h1>
-        <p style="color:rgba(255,255,255,0.88);font-size:14px;">Cập nhật: ${post.dateVi} · ${SOCIALS.handle}</p>
+        <p style="color:rgba(255,255,255,0.88);font-size:14px;">Cập nhật: ${post.dateVi} · ~${wordCount} từ (${readMins} phút đọc) · Tác giả: Đội ngũ tư vấn ${SOCIALS.handle}</p>
       </div>
     </section>
     <div class="container detail-layout">
       <article style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:30px;">
         <img src="../${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" style="width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin-bottom:26px;" />
         ${post.htmlBody}
-        <div class="amber-cta" style="margin-top:34px;padding:24px 26px;">
+        <div style="margin-top:32px;padding:18px 20px;background:var(--ice);border:1px solid #d5e7f7;border-radius:12px;display:flex;gap:14px;align-items:center;">
+          <img src="../assets/logo.png" alt="Đội ngũ Vé Vui Chơi Đà Nẵng Hội An" style="width:52px;height:52px;border-radius:50%;flex-shrink:0;" />
+          <div style="font-size:13.5px;color:var(--text);">
+            <strong style="color:var(--navy);">Biên tập bởi Đội ngũ Vé Vui Chơi Đà Nẵng – Hội An (${SOCIALS.handle})</strong><br/>
+            Chuyên cập nhật giá vé đại lý thực tế từ hệ thống xuất vé QR chính hãng và tư vấn lịch trình Đà Nẵng – Hội An tối ưu chi phí mỗi ngày.
+          </div>
+        </div>
+        <div class="amber-cta" style="margin-top:26px;padding:24px 26px;">
           <div>
             <h2 style="font-size:20px;">Đặt vé QR chính hãng rẻ hơn mua tại cổng</h2>
             <p style="font-size:13.5px;">Nhắn Zalo kèm ngày đi &amp; số lượng người để nhận báo giá đại lý ưu đãi ngay.</p>
