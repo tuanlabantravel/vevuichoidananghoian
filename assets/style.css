@@ -627,17 +627,18 @@ button, input, select, textarea { font-family: inherit; }
   border-radius: 16px;
   overflow-x: auto;
 }
-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+table { width: 100%; border-collapse: collapse; min-width: 580px; }
 thead th {
   background: var(--soft);
   color: var(--navy);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   text-align: left;
-  padding: 14px 18px;
+  padding: 13px 14px;
   border-bottom: 1px solid var(--border);
 }
-tbody td { padding: 15px 18px; border-bottom: 1px solid #EEF2F7; font-size: 14px; }
+tbody td { padding: 14px; border-bottom: 1px solid #EEF2F7; font-size: 13.5px; }
+tbody td:first-child { min-width: 230px; }
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover { background: var(--soft); }
 .pkg-t { font-weight: 700; color: var(--navy); }
@@ -787,10 +788,10 @@ tbody tr:hover { background: var(--soft); }
   height: 410px;
   margin-bottom: 28px;
 }
-.bento-main { height: 100%; overflow: hidden; }
-.bento-main img { width: 100%; height: 100%; object-fit: cover; }
-.bento-sub { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; height: 100%; }
-.bento-sub img { width: 100%; height: 100%; object-fit: cover; }
+.bento-main { height: 410px; overflow: hidden; }
+.bento-main img { width: 100%; height: 100%; object-fit: cover; object-position: center 75%; }
+.bento-sub { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 201px 201px; gap: 8px; height: 410px; }
+.bento-sub img { width: 100%; height: 201px; object-fit: cover; }
 
 /* 2-Column Body + Sticky 380px Sidebar */
 .sp-layout {
