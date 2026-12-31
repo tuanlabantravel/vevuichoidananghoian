@@ -34,8 +34,8 @@ const ATTRACTIONS = [
     saveBadge: 'Tiết kiệm tới 60k/vé',
     priceOld: '1.000.000đ',
     priceFrom: '960.000đ',
-    heroImg: 'assets/photos/bana-hd.jpg',
-    galleryImg: 'assets/photos/bana2-hd.jpg',
+    heroImg: 'assets/photos/bana-golden-clouds.jpg',
+    galleryImg: 'assets/photos/bana-french-village.jpg',
     address: 'Hòa Phú, Hòa Vang, Đà Nẵng',
     hours: '08:00 – 22:00 hàng ngày (tùy thời tiết)',
     summary: 'Tổ hợp vui chơi trên đỉnh núi Chúa với Cầu Vàng biểu tượng, Làng Pháp cổ kính, vườn hoa Le Jardin, công viên Fantasy Park và hệ thống buffet quốc tế.',
@@ -67,8 +67,8 @@ const ATTRACTIONS = [
     saveBadge: 'Tiết kiệm tới 65k/vé',
     priceOld: '490.000đ',
     priceFrom: '440.000đ',
-    heroImg: 'assets/photos/beach-hd.jpg',
-    galleryImg: 'assets/photos/dragon-hd.jpg',
+    heroImg: 'assets/photos/vietnam-hot-spring-mud.jpg',
+    galleryImg: 'assets/photos/danang-aerial-coast.jpg',
     address: 'Khu bảo tồn Bà Nà Núi Chúa, thôn Phú Túc, Hòa Phú, Hòa Vang, Đà Nẵng',
     hours: '08:30 – 17:30 hàng ngày',
     summary: 'Khu du lịch suối khoáng nóng tự nhiên lớn nhất Đà Nẵng: tắm khoáng, Onsen chuẩn Nhật, công viên nước, công viên khủng long, tắm bùn và ẩm thực Lẩu/BBQ.',
@@ -97,8 +97,8 @@ const ATTRACTIONS = [
     saveBadge: 'Tiết kiệm tới 80k/vé',
     priceOld: '600.000đ',
     priceFrom: '530.000đ',
-    heroImg: 'assets/photos/hoian-night-hd.jpg',
-    galleryImg: 'assets/photos/hoian-day-hd.jpg',
+    heroImg: 'assets/photos/hoian-lantern-festival.jpg',
+    galleryImg: 'assets/photos/hoian-boat-night.jpg',
     address: 'Cồn Hến, 200 Nguyễn Tri Phương (rẽ trái), Cẩm Nam, Hội An',
     hours: 'Công viên mở 16:00 – 22:00 • Show chính 20:00 – 21:00',
     summary: 'Chương trình biểu diễn nghệ thuật thực cảnh ngoài trời quy mô hàng đầu Việt Nam với 500 diễn viên, tặng kèm vé vào Công viên Ấn Tượng Hội An.',
@@ -126,7 +126,7 @@ const ATTRACTIONS = [
     priceOld: '200.000đ',
     priceFrom: '160.000đ',
     heroImg: 'assets/photos/basket-hd.jpg',
-    galleryImg: 'assets/photos/hoian-day-hd.jpg',
+    galleryImg: 'assets/photos/hoian-street-color.jpg',
     address: 'Thôn Vạn Lăng, xã Cẩm Thanh, Hội An (cách Phố Cổ 4km)',
     hours: '07:30 – 17:30 hàng ngày (đẹp nhất 15:00 – 17:00)',
     summary: 'Trải nghiệm chèo thuyền thúng len lỏi trong rừng dừa nước xanh mát 20–30 phút, xem nghệ nhân biểu diễn múa thúng xoay vòng và quăng chài bắt cá.',
@@ -149,8 +149,8 @@ const ATTRACTIONS = [
     saveBadge: 'Giá đại lý ưu đãi',
     priceOld: '350.000đ',
     priceFrom: '335.000đ',
-    heroImg: 'assets/photos/dragon-hd.jpg',
-    galleryImg: 'assets/photos/beach-hd.jpg',
+    heroImg: 'assets/photos/danang-coastal-city.jpg',
+    galleryImg: 'assets/photos/danang-thuan-phuoc.jpg',
     address: 'Khu du lịch Xuân Thiều, Nguyễn Tất Thành, Liên Chiểu, Đà Nẵng',
     hours: '09:00 – 19:00 hàng ngày',
     summary: 'Công viên nước trong nhà & ngoài trời 4 mùa chuẩn Nhật Bản, tích hợp suối khoáng nóng Onsen (khu chung & khu riêng nam/nữ) cùng khu vui chơi trẻ em Ninja Kids Park.',
@@ -779,7 +779,7 @@ fs.writeFileSync(path.join(__dirname, 'lien-he.html'), wrapPage({
 // =========================================================================
 const foodGuideBody = `
   <section class="detail-hero" style="min-height:330px;">
-    <img class="bg" src="assets/photos/hoian-night-hd.jpg" alt="Cẩm nang Ăn Sập và Lịch trình Đà Nẵng Hội An 3N2Đ" />
+    <img class="bg" src="assets/photos/vietnam-noodle-bowl.jpg" alt="Cẩm nang Ăn Sập và Lịch trình Đà Nẵng Hội An 3N2Đ" />
     <div class="container detail-hero-inner">
       <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <span>Quà tặng miễn phí</span></div>
       <div class="hero-pill"><span class="dot"></span>Quà tặng độc quyền từ ${SOCIALS.handle}</div>
@@ -893,7 +893,7 @@ const bestSellerCards = ATTRACTIONS.map(a => `
   </article>`).join('') + `
   <article class="ticket-card">
     <a href="lien-he.html" class="ticket-thumb">
-      <img src="assets/photos/hoian-day-hd.jpg" alt="Combo nhiều điểm Đà Nẵng Hội An" loading="lazy" />
+      <img src="assets/photos/hoian-street-color.jpg" alt="Combo nhiều điểm Đà Nẵng Hội An" loading="lazy" />
       <span class="ticket-tag">Combo tiết kiệm · Nhóm &amp; Gia đình</span>
       <span class="ticket-save">Giảm thêm khi đặt gộp</span>
     </a>
@@ -950,9 +950,9 @@ const homeBody = `
   <!-- 1. HERO CAROUSEL + FLOATING CONSULTATION CARD -->
   <section class="hero-ota">
     <div class="hero-slides">
-      <div class="hero-slide active"><img src="assets/photos/bana-hd.jpg" alt="Cầu Vàng Sun World Bà Nà Hills Đà Nẵng" /></div>
-      <div class="hero-slide"><img src="assets/photos/hoian-night-hd.jpg" alt="Phố cổ Hội An rực rỡ đèn lồng ban đêm" /></div>
-      <div class="hero-slide"><img src="assets/photos/dragon-hd.jpg" alt="Cầu Rồng thành phố Đà Nẵng" /></div>
+      <div class="hero-slide active"><img src="assets/photos/bana-aerial.jpg" alt="Toàn cảnh Bà Nà Hills trên mây Đà Nẵng" /></div>
+      <div class="hero-slide"><img src="assets/photos/hoian-lantern-festival.jpg" alt="Phố cổ Hội An rực rỡ đèn lồng ban đêm" /></div>
+      <div class="hero-slide"><img src="assets/photos/danang-dragon-street.jpg" alt="Cầu Rồng thành phố Đà Nẵng" /></div>
     </div>
     <div class="hero-overlay"></div>
     <div class="container hero-inner">
@@ -1019,19 +1019,19 @@ const homeBody = `
       </div>
       <div class="segment-grid">
         <a href="ve-nui-than-tai.html" class="segment-card">
-          <img src="assets/photos/beach-hd.jpg" alt="Du lịch gia đình Đà Nẵng" loading="lazy" />
+          <img src="assets/photos/danang-aerial-coast.jpg" alt="Du lịch gia đình Đà Nẵng" loading="lazy" />
           <div class="segment-info"><h3>Gia đình có trẻ nhỏ</h3><p>Gợi ý: Núi Thần Tài Tích Lộc + Mikazuki 365 + Bà Nà Combo Buffet</p></div>
         </a>
         <a href="ve-ky-uc-hoi-an.html" class="segment-card">
-          <img src="assets/photos/hoian-night-hd.jpg" alt="Du lịch cặp đôi Hội An" loading="lazy" />
+          <img src="assets/photos/hoian-boat-night.jpg" alt="Du lịch cặp đôi Hội An" loading="lazy" />
           <div class="segment-info"><h3>Cặp đôi, nghỉ dưỡng</h3><p>Gợi ý: Bà Nà by Night + Tắm bùn Núi Thần Tài + Show Ký Ức Hội An</p></div>
         </a>
         <a href="ve-rung-dua-7-mau.html" class="segment-card">
-          <img src="assets/photos/basket-hd.jpg" alt="Nhóm bạn trẻ đi Rừng Dừa 7 Mẫu" loading="lazy" />
+          <img src="assets/photos/bana-french-village.jpg" alt="Nhóm bạn trẻ đi Đà Nẵng Hội An" loading="lazy" />
           <div class="segment-info"><h3>Nhóm bạn trẻ</h3><p>Gợi ý: Bà Nà FIRST 18–25 + Rừng Dừa 7 Mẫu + Show Ký Ức Hội An</p></div>
         </a>
         <a href="lien-he.html" class="segment-card">
-          <img src="assets/photos/bana2-hd.jpg" alt="Khách đoàn công ty Bà Nà Hills" loading="lazy" />
+          <img src="assets/photos/danang-dragon-blue.jpg" alt="Khách đoàn công ty Đà Nẵng" loading="lazy" />
           <div class="segment-info"><h3>Nhóm đông, Công ty</h3><p>Đặt gộp từ 5+ khách nhận chiết khấu đoàn &amp; hỗ trợ xuất vé nhanh</p></div>
         </a>
       </div>
