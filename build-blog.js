@@ -335,11 +335,10 @@ function renderSiteHeader(prefix = '', active = 'home') {
       <div class="container header-nav-inner">
         <ul class="nav-menu">
           <li><a href="${prefix}index.html"${a('home')}>Trang chủ</a></li>
+          <li><a href="${prefix}ve-vui-choi.html"${a('catalog')}>Vé vui chơi</a></li>
           <li><a href="${prefix}ve-ba-na-hills.html"${a('ve-ba-na-hills')}>Bà Nà Hills</a></li>
           <li><a href="${prefix}ve-nui-than-tai.html"${a('ve-nui-than-tai')}>Núi Thần Tài</a></li>
           <li><a href="${prefix}ve-ky-uc-hoi-an.html"${a('ve-ky-uc-hoi-an')}>Ký Ức Hội An</a></li>
-          <li><a href="${prefix}ve-rung-dua-7-mau.html"${a('ve-rung-dua-7-mau')}>Rừng Dừa 7 Mẫu</a></li>
-          <li><a href="${prefix}ve-mikazuki-365.html"${a('ve-mikazuki-365')}>Mikazuki 365</a></li>
           <li><a href="${prefix}blog/index.html"${a('blog')}>Cẩm nang</a></li>
           <li><a href="${prefix}cam-nang-an-sap-da-nang-hoi-an.html"${a('gift')}>Bản đồ Ăn Sập</a></li>
         </ul>
@@ -352,6 +351,7 @@ function renderSiteHeader(prefix = '', active = 'home') {
 
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="${prefix}index.html">Trang chủ</a>
+      <a href="${prefix}ve-vui-choi.html">Tất cả vé vui chơi (Đà Nẵng – Hội An)</a>
       <a href="${prefix}ve-ba-na-hills.html">Vé Sun World Bà Nà Hills</a>
       <a href="${prefix}ve-nui-than-tai.html">Vé Suối Khoáng Núi Thần Tài</a>
       <a href="${prefix}ve-ky-uc-hoi-an.html">Vé Show Ký Ức Hội An</a>
@@ -624,9 +624,106 @@ fs.writeFileSync(path.join(BLOG_OUT_DIR, 'index.html'), wrapPage({
 }), 'utf8');
 
 // =========================================================================
-// 2. BUILD 5 DEDICATED ATTRACTION DETAIL PAGES
+// 2. BUILD DEDICATED TICKET CATALOG PAGE (ve-vui-choi.html)
 // =========================================================================
+const catalogCardsHtml = ATTRACTIONS.map(a => `
+  <article class="ticket-card" data-city="${escapeHtml(a.city)}">
+    <a href="${a.slug}.html" class="ticket-thumb">
+      <img src="${a.heroImg}" alt="${escapeHtml(a.title)}" loading="lazy" />
+      <span class="ticket-save">${escapeHtml(a.saveBadge)}</span>
+    </a>
+    <div class="ticket-body">
+      <span class="lbt-tag">Vé QR · ${escapeHtml(a.city)}</span>
+      <h3><a href="${a.slug}.html">${escapeHtml(a.title)}</a></h3>
+      <p class="ticket-meta">Nhận mã QR qua Zalo trong 3 phút · Quét thẳng qua cổng</p>
+      <div class="ticket-price-row">
+        <div class="price-from"><small>Giá từ</small><span class="old">${a.priceOld}</span><strong>${a.priceFrom}</strong></div>
+        <a href="${a.slug}.html" class="btn-card-sm">Xem chi tiết →</a>
+      </div>
+    </div>
+  </article>`).join('');
+
+const catalogBody = `
+  <section class="hero-ota" style="min-height:420px;">
+    <div class="hero-slides"><div class="hero-slide active"><img src="assets/photos/bana-aerial.jpg" alt="Vé vui chơi Đà Nẵng Hội An" /></div></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner" style="padding:40px 0;">
+      <div class="hero-copy">
+        <div class="breadcrumb" style="color:rgba(255,255,255,0.82);"><a href="index.html">Trang chủ</a> / <span>Vé vui chơi</span></div>
+        <h1 style="font-size:clamp(28px,3.6vw,44px);">Vé Vui Chơi QR Đà Nẵng – Hội An</h1>
+        <p>Đặt trước vé điện tử QR chính hãng cho 5 khu vui chơi nổi bật nhất miền Trung. Rẻ hơn mua tại cổng 30k–80k/vé, không cần xếp hàng.</p>
+      </div>
+      ${renderLeadForm('Sun World Bà Nà Hills', 'Tìm & Check giá vé theo ngày')}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-header" style="margin-bottom:20px;">
+        <div>
+          <div class="sec-eyebrow">Danh mục vé điện tử QR</div>
+          <h2>Tất Cả Vé Vui Chơi Đà Nẵng – Hội An</h2>
+        </div>
+        <span style="font-size:14px;color:var(--muted);font-weight:600;">${ATTRACTIONS.length} điểm đến nổi bật</span>
+      </div>
+
+      <div class="filter-pills" id="catalogFilter">
+        <button type="button" class="filter-pill active" data-city="ALL">Tất cả (${ATTRACTIONS.length})</button>
+        <button type="button" class="filter-pill" data-city="Đà Nẵng">Đà Nẵng (3)</button>
+        <button type="button" class="filter-pill" data-city="Hội An">Hội An (2)</button>
+      </div>
+
+      <div class="ticket-grid" id="catalogGrid">${catalogCardsHtml}</div>
+    </div>
+  </section>
+
+  <section class="sec sec-ice">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">Nhanh gọn – Minh bạch</div>
+          <h2>Mua Vé QR Trong 3 Bước</h2>
+        </div>
+      </div>
+      <div class="steps-3">
+        <div class="step-card"><div class="step-num">1</div><h3>Chọn điểm &amp; ngày đi</h3><p>Nhắn Zalo ${SOCIALS.phoneDisplay} điểm vui chơi, ngày tham quan và số lượng người lớn / trẻ em.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Nhận báo giá đại lý</h3><p>Kiểm tra đúng giá ngày đi trên hệ thống đại lý, tư vấn gói combo tiết kiệm nhất cho đoàn.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>Nhận mã QR sau 3 phút</h3><p>Xác nhận xong nhận ngay vé QR chính hãng qua Zalo, tới cổng quét thẳng lên cáp / vào khu vui chơi.</p></div>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('#catalogFilter .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catalogFilter .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const city = btn.dataset.city;
+        document.querySelectorAll('#catalogGrid .ticket-card').forEach(card => {
+          card.style.display = (city === 'ALL' || card.dataset.city === city) ? '' : 'none';
+        });
+      });
+    });
+  </script>`;
+
+fs.writeFileSync(path.join(__dirname, 've-vui-choi.html'), wrapPage({
+  title: 'Vé Vui Chơi Đà Nẵng – Hội An | Đặt Vé QR Chính Hãng Giá Đại Lý',
+  description: 'Danh mục đầy đủ vé vui chơi QR Đà Nẵng – Hội An: Sun World Bà Nà Hills, Núi Thần Tài, Show Ký Ức Hội An, Rừng Dừa 7 Mẫu, Mikazuki 365. Xuất nhanh 3 phút.',
+  prefix: '', active: 'catalog', bodyHtml: catalogBody
+}), 'utf8');
+
+// =========================================================================
+// 2B. BUILD 5 DEDICATED ATTRACTION DETAIL PAGES (LABANTOUR BENTO UX)
+// =========================================================================
+const BENTO_GALLERIES = {
+  've-ba-na-hills': ['assets/photos/bana-golden-clouds.jpg', 'assets/photos/bana-aerial.jpg', 'assets/photos/bana-french-village.jpg', 'assets/photos/bana-golden-walkway.jpg', 'assets/photos/danang-dragon-street.jpg'],
+  've-nui-than-tai': ['assets/photos/vietnam-hot-spring-mud.jpg', 'assets/photos/danang-aerial-coast.jpg', 'assets/photos/danang-coastal-city.jpg', 'assets/photos/danang-thuan-phuoc.jpg', 'assets/photos/danang-dragon-blue.jpg'],
+  've-ky-uc-hoi-an': ['assets/photos/hoian-lantern-festival.jpg', 'assets/photos/hoian-boat-night.jpg', 'assets/photos/hoian-street-color.jpg', 'assets/photos/hoian-yellow-lanterns.jpg', 'assets/photos/basket-hd.jpg'],
+  've-rung-dua-7-mau': ['assets/photos/basket-hd.jpg', 'assets/photos/hoian-street-color.jpg', 'assets/photos/hoian-yellow-lanterns.jpg', 'assets/photos/hoian-boat-night.jpg', 'assets/photos/hoian-lantern-festival.jpg'],
+  've-mikazuki-365': ['assets/photos/danang-coastal-city.jpg', 'assets/photos/danang-thuan-phuoc.jpg', 'assets/photos/vietnam-hot-spring-mud.jpg', 'assets/photos/danang-dragon-street.jpg', 'assets/photos/danang-aerial-coast.jpg']
+};
+
 for (const item of ATTRACTIONS) {
+  const photos = BENTO_GALLERIES[item.slug] || [item.heroImg, item.galleryImg, item.heroImg, item.galleryImg, item.heroImg];
   const schema = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Product',
     name: item.title, description: item.seoDesc,
@@ -641,75 +738,140 @@ for (const item of ATTRACTIONS) {
       <td><a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-table">Đặt Zalo</a></td>
     </tr>`).join('');
 
-  const otherCards = ATTRACTIONS.filter(a => a.slug !== item.slug).slice(0, 4).map(a => `
+  const otherCards = ATTRACTIONS.filter(a => a.slug !== item.slug).slice(0, 3).map(a => `
     <article class="ticket-card">
       <a href="${a.slug}.html" class="ticket-thumb">
         <img src="${a.heroImg}" alt="${escapeHtml(a.title)}" loading="lazy" />
-        <span class="ticket-tag">${escapeHtml(a.tag)}</span>
+        <span class="ticket-save">${escapeHtml(a.saveBadge)}</span>
       </a>
       <div class="ticket-body">
-        <div class="ticket-loc">${escapeHtml(a.city)}</div>
+        <span class="lbt-tag">Vé QR · ${escapeHtml(a.city)}</span>
         <h3><a href="${a.slug}.html">${escapeHtml(a.title)}</a></h3>
+        <p class="ticket-meta">Nhận mã QR qua Zalo · Quét vào cổng nhanh</p>
         <div class="ticket-price-row">
-          <div class="price-from"><small>Giá ưu đãi từ</small><strong>${a.priceFrom}</strong></div>
-          <a href="${a.slug}.html" class="btn-card-sm">Xem chi tiết</a>
+          <div class="price-from"><small>Giá từ</small><strong>${a.priceFrom}</strong></div>
+          <a href="${a.slug}.html" class="btn-card-sm">Xem chi tiết →</a>
         </div>
       </div>
     </article>`).join('');
 
   const detailBody = `
-    <section class="detail-hero">
-      <img class="bg" src="${item.heroImg}" alt="${escapeHtml(item.title)}" />
-      <div class="container detail-hero-inner">
-        <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="index.html#ve-ban-chay">Vé vui chơi ${escapeHtml(item.city)}</a> / <span>${escapeHtml(item.shortName)}</span></div>
-        <div class="hero-pill"><span class="dot"></span>${escapeHtml(item.tag)} · ${escapeHtml(item.saveBadge)}</div>
+    <div class="container">
+      <div class="sp-head">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="ve-vui-choi.html">Vé vui chơi</a> / <span>${escapeHtml(item.shortName)}</span></div>
         <h1>${escapeHtml(item.title)}</h1>
-        <p style="max-width:700px;color:rgba(255,255,255,0.92);font-size:15.5px;">${escapeHtml(item.summary)}</p>
-      </div>
-    </section>
-
-    <div class="container detail-layout">
-      <div>
-        <div class="info-box" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
-          <div><small style="color:var(--blue);font-weight:800;">ĐỊA CHỈ / ĐIỂM ĐÓN</small><p style="font-size:14px;font-weight:600;margin-top:4px;">${escapeHtml(item.address)}</p></div>
-          <div><small style="color:var(--blue);font-weight:800;">GIỜ HOẠT ĐỘNG</small><p style="font-size:14px;font-weight:600;margin-top:4px;">${escapeHtml(item.hours)}</p></div>
-        </div>
-
-        <h2 style="font-size:22px;font-weight:900;color:var(--navy);margin-bottom:14px;">Bảng giá vé ${escapeHtml(item.shortName)} ưu đãi đại lý</h2>
-        <div class="table-card" style="margin-bottom:28px;">
-          <table>
-            <thead><tr><th>Gói dịch vụ</th><th>Đối tượng</th><th>Giá niêm yết</th><th>Giá ưu đãi tham khảo</th><th></th></tr></thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-
-        <div class="info-box">
-          <h3>Lưu ý quan trọng trước khi đi ${escapeHtml(item.shortName)}</h3>
-          <ul>${item.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
-        </div>
-
-        <div style="margin-top:26px;">
-          <img src="${item.galleryImg}" alt="${escapeHtml(item.title)}" style="width:100%;height:320px;object-fit:cover;border-radius:14px;border:1px solid var(--border);" loading="lazy" />
+        <div class="sp-meta">
+          <span class="lbt-tag" style="margin:0;">Vé QR, vào cổng nhanh</span>
+          <span class="rating"><span>★</span> 4,9/5</span>
+          <span>Địa chỉ: ${escapeHtml(item.address)}</span>
+          <span>Giờ mở cửa: ${escapeHtml(item.hours)}</span>
         </div>
       </div>
 
-      <aside class="detail-sticky">
-        ${renderLeadForm(item.title.replace(/^Vé\s+/i, ''), `Đặt ${item.shortName} giá đại lý`)}
-      </aside>
+      <div class="bento-gallery">
+        <div class="bento-main"><img src="${photos[0]}" alt="${escapeHtml(item.title)}" /></div>
+        <div class="bento-sub">
+          <img src="${photos[1]}" alt="${escapeHtml(item.shortName)} góc 2" loading="lazy" />
+          <img src="${photos[2]}" alt="${escapeHtml(item.shortName)} góc 3" loading="lazy" />
+          <img src="${photos[3]}" alt="${escapeHtml(item.shortName)} góc 4" loading="lazy" />
+          <img src="${photos[4]}" alt="${escapeHtml(item.shortName)} góc 5" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="sp-layout">
+        <div>
+          <nav class="sp-tabs" aria-label="Mục lục sản phẩm">
+            <a href="#noi-bat" class="active">Nổi bật</a>
+            <a href="#bang-gia">Bảng giá</a>
+            <a href="#luu-y">Lưu ý</a>
+            <a href="#cach-su-dung">Cách sử dụng</a>
+            <a href="#hoi-dap">Hỏi đáp</a>
+          </nav>
+
+          <section id="noi-bat" class="sp-block">
+            <h2>Có gì nổi bật</h2>
+            <p style="font-size:15px;color:var(--text);margin-bottom:16px;">${escapeHtml(item.summary)}</p>
+            <div class="highlight-grid">
+              <div class="highlight-item"><b>✓</b><span>Vé điện tử QR chính hãng — quét thẳng qua cổng không xếp hàng</span></div>
+              <div class="highlight-item"><b>✓</b><span>Giá đại lý ưu đãi — ${escapeHtml(item.saveBadge)} so với mua tại quầy</span></div>
+              <div class="highlight-item"><b>✓</b><span>Nhận mã QR nhanh trong 3 phút qua Zalo ${SOCIALS.phoneDisplay}</span></div>
+              <div class="highlight-item"><b>✓</b><span>Hỗ trợ tư vấn chọn gói tiết kiệm &amp; lịch trình Đà Nẵng – Hội An miễn phí</span></div>
+            </div>
+          </section>
+
+          <section id="bang-gia" class="sp-block">
+            <h2>Bảng giá vé ${escapeHtml(item.shortName)} 2027</h2>
+            <div class="table-card">
+              <table>
+                <thead><tr><th>Gói dịch vụ</th><th>Đối tượng</th><th>Giá niêm yết</th><th>Giá vé QR đại lý</th><th></th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-top:10px;">Giá tham khảo theo ngày thường; cuối tuần hoặc Lễ Tết có thể điều chỉnh theo khu du lịch. Nhắn Zalo để nhận báo giá chính xác theo ngày đi.</p>
+          </section>
+
+          <section id="luu-y" class="sp-block">
+            <h2>Lưu ý quan trọng trước khi đi</h2>
+            <div class="info-box">
+              <ul>${item.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
+            </div>
+          </section>
+
+          <section id="cach-su-dung" class="sp-block">
+            <h2>Cách đặt và sử dụng vé QR</h2>
+            <div class="steps-3">
+              <div class="step-card"><div class="step-num">1</div><h3>Gửi ngày đi &amp; số vé</h3><p>Nhắn Zalo ${SOCIALS.phoneDisplay} hoặc điền form bên phải để kiểm tra đúng giá ngày tham quan.</p></div>
+              <div class="step-card"><div class="step-num">2</div><h3>Xác nhận &amp; nhận QR</h3><p>Sau khi xác nhận, mã QR chính hãng được gửi trực tiếp về Zalo trong 3 phút.</p></div>
+              <div class="step-card"><div class="step-num">3</div><h3>Quét thẳng qua cổng</h3><p>Mở ảnh mã QR trên điện thoại và quét trực tiếp tại cổng kiểm soát, không cần đổi vé giấy.</p></div>
+            </div>
+          </section>
+
+          <section id="hoi-dap" class="sp-block">
+            <h2>Hỏi đáp nhanh về ${escapeHtml(item.shortName)}</h2>
+            <div class="faq-list">
+              <details open><summary>Vé QR đặt trước có cần đổi sang vé giấy tại cổng không?</summary><p>Không cần. Bạn chỉ cần lưu ảnh mã QR trên điện thoại, tăng độ sáng màn hình và quét thẳng qua cổng kiểm soát.</p></details>
+              <details><summary>Nên đặt vé ${escapeHtml(item.shortName)} trước bao lâu?</summary><p>Vé QR được xuất trong 3 phút nên bạn có thể đặt trước 1 ngày hoặc trước giờ đến cổng 30 phút. Dịp cuối tuần/Lễ Tết nên đặt trước 1–2 ngày để giữ suất buffet/ghế đẹp.</p></details>
+              <details><summary>Đi nhóm gia đình hoặc công ty có được giảm thêm không?</summary><p>Có. Đặt gộp từ 4 khách trở lên hoặc gộp 2–3 khu vui chơi tại Đà Nẵng – Hội An sẽ nhận mức ưu đãi đoàn tốt hơn qua Zalo ${SOCIALS.phoneDisplay}.</p></details>
+            </div>
+          </section>
+        </div>
+
+        <aside class="sp-aside">
+          <div class="aside-price-box">
+            <small>Giá vé QR ưu đãi từ</small>
+            <div class="big-price">${item.priceFrom}<span class="old-p">${item.priceOld}</span></div>
+            <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="lead-submit" style="display:flex;align-items:center;justify-content:center;">Đặt vé QR nhanh qua Zalo</a>
+            <p style="font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center;">Nhận mã QR trong 3 phút · Quét thẳng qua cổng</p>
+          </div>
+          <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px;">Cần tư vấn trước khi mua vé?</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Điền nhanh thông tin để nhận báo giá chính xác theo ngày đi.</p>
+          <form class="js-zalo-form">
+            <input type="hidden" name="dest" value="${escapeHtml(item.title)}" />
+            <div class="form-field"><label>Ngày dùng vé</label><input type="date" name="date" /></div>
+            <div class="form-2col">
+              <div class="form-field"><label>Người lớn</label><input type="number" name="adults" min="1" value="2" /></div>
+              <div class="form-field"><label>Trẻ em</label><input type="number" name="kids" min="0" value="0" /></div>
+            </div>
+            <button type="submit" class="lead-submit-blue">Gửi yêu cầu tư vấn qua Zalo</button>
+            <div class="toast-msg">Đã sao chép sẵn nội dung hỏi giá! Bạn chỉ cần bấm Dán vào khung chat Zalo đang mở nhé.</div>
+            <div class="lead-foot">Hotline / Zalo trực tiếp: <strong>${SOCIALS.phoneDisplay}</strong></div>
+          </form>
+        </aside>
+      </div>
     </div>
 
     <section class="sec sec-ice">
       <div class="container">
         <div class="sec-header">
-          <div><div class="sec-eyebrow">Kết hợp tiết kiệm hơn</div><h2>Các điểm vui chơi khác tại Đà Nẵng – Hội An</h2></div>
-          <a href="index.html#ve-ban-chay" class="btn-pill-outline">Xem tất cả 5 điểm →</a>
+          <div><div class="sec-eyebrow">Đi kèm vé này</div><h2>Kết hợp thêm điểm vui chơi tại Đà Nẵng – Hội An</h2></div>
+          <a href="ve-vui-choi.html" class="btn-pill-outline">Xem tất cả vé →</a>
         </div>
         <div class="ticket-grid">${otherCards}</div>
       </div>
     </section>`;
 
   fs.writeFileSync(path.join(__dirname, `${item.slug}.html`), wrapPage({
-    title: `${item.title} Giá Đại Lý | Vé QR Chính Hãng Đà Nẵng – Hội An`,
+    title: `${item.title} Giá Đại Lý 2027 | Vé QR Chính Hãng Đà Nẵng – Hội An`,
     description: item.seoDesc, prefix: '', active: item.slug, schemaJson: schema, bodyHtml: detailBody
   }), 'utf8');
 }
@@ -875,38 +1037,32 @@ const bestSellerCards = ATTRACTIONS.map(a => `
   <article class="ticket-card">
     <a href="${a.slug}.html" class="ticket-thumb">
       <img src="${a.heroImg}" alt="${escapeHtml(a.title)}" loading="lazy" />
-      <span class="ticket-tag">${escapeHtml(a.tag)}</span>
       <span class="ticket-save">${escapeHtml(a.saveBadge)}</span>
     </a>
     <div class="ticket-body">
-      <div class="ticket-loc">${escapeHtml(a.city)}</div>
+      <span class="lbt-tag">Vé QR · ${escapeHtml(a.city)}</span>
       <h3><a href="${a.slug}.html">${escapeHtml(a.title)}</a></h3>
-      <p class="ticket-meta">${escapeHtml(a.summary.slice(0, 96))}...</p>
+      <p class="ticket-meta">Nhận mã QR qua Zalo trong 3 phút · Quét vào cổng nhanh</p>
       <div class="ticket-price-row">
         <div class="price-from">
-          <small>Giá ưu đãi từ</small>
-          <span class="old">${a.priceOld}</span><strong>${a.priceFrom}</strong>
+          <small>Giá từ</small><span class="old">${a.priceOld}</span><strong>${a.priceFrom}</strong>
         </div>
-        <a href="${a.slug}.html" class="btn-card-sm">Xem bảng giá</a>
+        <a href="${a.slug}.html" class="btn-card-sm">Xem chi tiết →</a>
       </div>
     </div>
   </article>`).join('') + `
   <article class="ticket-card">
-    <a href="lien-he.html" class="ticket-thumb">
+    <a href="cam-nang-an-sap-da-nang-hoi-an.html" class="ticket-thumb">
       <img src="assets/photos/hoian-street-color.jpg" alt="Combo nhiều điểm Đà Nẵng Hội An" loading="lazy" />
-      <span class="ticket-tag">Combo tiết kiệm · Nhóm &amp; Gia đình</span>
-      <span class="ticket-save">Giảm thêm khi đặt gộp</span>
+      <span class="ticket-save">Quà tặng miễn phí</span>
     </a>
     <div class="ticket-body">
-      <div class="ticket-loc">Đà Nẵng – Hội An</div>
-      <h3><a href="lien-he.html">Combo Đặt Gộp 2–3 Điểm Vui Chơi</a></h3>
-      <p class="ticket-meta">Kết hợp Bà Nà Hills + Núi Thần Tài + Ký Ức Hội An / Rừng Dừa 7 Mẫu — tặng lịch trình 3N2Đ chi tiết.</p>
+      <span class="lbt-tag">Lịch trình · Đà Nẵng – Hội An</span>
+      <h3><a href="cam-nang-an-sap-da-nang-hoi-an.html">Bản Đồ Ăn Sập &amp; Combo 3N2Đ</a></h3>
+      <p class="ticket-meta">12 món ngon phải thử + lịch trình tối ưu + ưu đãi gộp nhiều điểm</p>
       <div class="ticket-price-row">
-        <div class="price-from">
-          <small>Nhóm từ 4 khách</small>
-          <strong>Ưu đãi riêng</strong>
-        </div>
-        <a href="lien-he.html" class="btn-card-sm">Nhận báo giá</a>
+        <div class="price-from"><small>Tải miễn phí</small><strong>0đ</strong></div>
+        <a href="cam-nang-an-sap-da-nang-hoi-an.html" class="btn-card-sm">Xem ngay →</a>
       </div>
     </div>
   </article>`;
@@ -1069,12 +1225,12 @@ const homeBody = `
         <div class="kpi-item"><strong>24/7</strong><span>Hỗ trợ trước &amp; trong chuyến đi</span></div>
       </div>
       <div class="why-grid">
-        <div class="why-card"><div class="why-icon">QR</div><h3>Vé QR vào cổng nhanh</h3><p>Quét thẳng mã QR trên điện thoại tại cổng kiểm soát, bỏ qua cảnh xếp hàng nắng nôi mua vé giấy.</p></div>
-        <div class="why-card"><div class="why-icon">₫</div><h3>Giá đại lý rõ ràng</h3><p>Báo giá trọn gói chính xác theo ngày đi trước khi thanh toán, rẻ hơn mua lẻ trực tiếp tại cổng.</p></div>
-        <div class="why-card"><div class="why-icon">✓</div><h3>Tư vấn chọn gói thật tâm</h3><p>Chỉ rõ gói nào đáng tiền, lưu ý điều kiện CCCD địa phương, chiều cao trẻ em, giờ mở cửa để bạn không mất tiền oan.</p></div>
-        <div class="why-card"><div class="why-icon">★</div><h3>Lên lịch trình 3N2Đ miễn phí</h3><p>Hỗ trợ sắp xếp tuyến đường Đà Nẵng – Hội An hợp lý để đi trọn điểm hot mà không bị ngược đường.</p></div>
-        <div class="why-card"><div class="why-icon">⚡</div><h3>Xác nhận nhanh trong ngày</h3><p>Cần đi gấp vẫn hỗ trợ kiểm tra vé và xuất mã QR ngay trong 3 phút sau khi xác nhận.</p></div>
-        <div class="why-card"><div class="why-icon">@</div><h3>Hệ sinh thái minh bạch</h3><p>Đồng bộ đầy đủ trên Facebook, Instagram, Threads, TikTok và Zalo ${SOCIALS.phoneDisplay}.</p></div>
+        <div class="why-card"><h3>Vé QR vào cổng nhanh</h3><p>Xuất trực tiếp từ hệ thống đại lý chính hãng, quét thẳng mã QR trên điện thoại không xếp hàng mua vé giấy.</p></div>
+        <div class="why-card"><h3>Giá đại lý rõ ràng</h3><p>Báo giá trọn gói chính xác theo ngày đi trước khi thanh toán, tiết kiệm ngay 30k–80k/vé so với mua tại cổng.</p></div>
+        <div class="why-card"><h3>Tư vấn chọn gói thật tâm</h3><p>Chỉ rõ gói nào đáng tiền, lưu ý điều kiện CCCD địa phương, chiều cao trẻ em, giờ mở cửa để bạn không mất tiền oan.</p></div>
+        <div class="why-card"><h3>Lên lịch trình 3N2Đ miễn phí</h3><p>Hỗ trợ sắp xếp tuyến đường Đà Nẵng – Hội An hợp lý để đi trọn điểm hot mà không bị ngược đường.</p></div>
+        <div class="why-card"><h3>Xác nhận nhanh trong 3 phút</h3><p>Cần đi gấp vẫn hỗ trợ kiểm tra vé và xuất mã QR ngay trong 3 phút sau khi xác nhận.</p></div>
+        <div class="why-card"><h3>Hỗ trợ 24/7 qua Zalo</h3><p>Người thật trả lời trực tiếp qua Zalo ${SOCIALS.phoneDisplay} trước, trong và sau chuyến đi của bạn.</p></div>
       </div>
     </div>
   </section>
@@ -1104,7 +1260,7 @@ const homeBody = `
         </div>
         <div class="amber-btns">
           <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-navy">Nhắn Zalo ngay</a>
-          <a href="lien-he.html" class="btn-white-outline">Xem tất cả kênh Social</a>
+          <a href="lien-he.html" class="btn-navy-outline">Xem tất cả kênh Social</a>
         </div>
       </div>
     </div>
@@ -1121,6 +1277,7 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), wrapPage({
 // =========================================================================
 const sitemapEntries = [
   { loc: `${SITE_URL}/`, prio: '1.0', freq: 'weekly' },
+  { loc: `${SITE_URL}/ve-vui-choi.html`, prio: '0.95', freq: 'weekly' },
   ...ATTRACTIONS.map(a => ({ loc: `${SITE_URL}/${a.slug}.html`, prio: '0.9', freq: 'weekly' })),
   { loc: `${SITE_URL}/lien-he.html`, prio: '0.8', freq: 'monthly' },
   { loc: `${SITE_URL}/cam-nang-an-sap-da-nang-hoi-an.html`, prio: '0.9', freq: 'weekly' },
