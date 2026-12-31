@@ -341,6 +341,7 @@ function renderSiteHeader(prefix = '', active = 'home') {
           <li><a href="${prefix}ve-rung-dua-7-mau.html"${a('ve-rung-dua-7-mau')}>Rừng Dừa 7 Mẫu</a></li>
           <li><a href="${prefix}ve-mikazuki-365.html"${a('ve-mikazuki-365')}>Mikazuki 365</a></li>
           <li><a href="${prefix}blog/index.html"${a('blog')}>Cẩm nang</a></li>
+          <li><a href="${prefix}cam-nang-an-sap-da-nang-hoi-an.html"${a('gift')}>Bản đồ Ăn Sập</a></li>
         </ul>
         <div class="nav-actions">
           <a href="${prefix}lien-he.html" class="btn-nav-outline">Liên hệ</a>
@@ -357,6 +358,7 @@ function renderSiteHeader(prefix = '', active = 'home') {
       <a href="${prefix}ve-rung-dua-7-mau.html">Vé Thuyền Thúng Rừng Dừa 7 Mẫu</a>
       <a href="${prefix}ve-mikazuki-365.html">Vé Công Viên Nước Mikazuki 365</a>
       <a href="${prefix}blog/index.html">Cẩm nang du lịch (Blog)</a>
+      <a href="${prefix}cam-nang-an-sap-da-nang-hoi-an.html">Quà tặng: Bản đồ Ăn Sập &amp; 3N2Đ</a>
       <a href="${prefix}lien-he.html">Liên hệ &amp; Mạng xã hội</a>
     </div>
   </header>`;
@@ -773,6 +775,93 @@ fs.writeFileSync(path.join(__dirname, 'lien-he.html'), wrapPage({
 }), 'utf8');
 
 // =========================================================================
+// 3B. BUILD LEAD MAGNET PAGE: CẨM NANG ĂN SẬP & LỊCH TRÌNH 3N2Đ
+// =========================================================================
+const foodGuideBody = `
+  <section class="detail-hero" style="min-height:330px;">
+    <img class="bg" src="assets/photos/hoian-night-hd.jpg" alt="Cẩm nang Ăn Sập và Lịch trình Đà Nẵng Hội An 3N2Đ" />
+    <div class="container detail-hero-inner">
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <span>Quà tặng miễn phí</span></div>
+      <div class="hero-pill"><span class="dot"></span>Quà tặng độc quyền từ ${SOCIALS.handle}</div>
+      <h1>Cẩm Nang Ăn Sập Đà Nẵng – Hội An &amp; Lịch Trình 3N2Đ</h1>
+      <p style="max-width:720px;color:rgba(255,255,255,0.92);font-size:15.5px;">Tổng hợp các tọa độ ăn ngon chuẩn vị bản địa (giá bình dân, không chặt chém), lịch trình đi chơi không ngược đường và bảng tiết kiệm tiền vé QR cho nhóm bạn &amp; gia đình.</p>
+      <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="button" onclick="window.print()" class="btn-amber" style="padding:10px 22px;font-size:14px;">Lưu / In thành file PDF</button>
+        <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-glass" style="padding:10px 20px;font-size:14px;">Nhắn Zalo check giá vé QR</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container detail-layout">
+    <div>
+      <h2 style="font-size:24px;font-weight:900;color:var(--navy);margin-bottom:14px;">1. Danh sách 12 món ngon PHẢI THỬ tại Đà Nẵng – Hội An</h2>
+      <p style="color:var(--muted);font-size:14.5px;margin-bottom:18px;">Lưu sẵn bảng này vào điện thoại để đi tới quận nào có ngay quán ngon gần nhất, không mất công tìm kiếm giữa trời nắng.</p>
+
+      <div class="table-card" style="margin-bottom:28px;">
+        <table>
+          <thead><tr><th>Món đặc sản</th><th>Khu vực / Gợi ý nổi tiếng</th><th>Giá tham khảo</th><th>Khung giờ ngon nhất</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pkg-t">Mì Quảng (tôm thịt / ếch / gà)</span><span class="pkg-d">Nước dùng đậm đà, ăn kèm bánh tráng nướng &amp; rau sống</span></td><td>Mì Quảng 1A (Hải Phòng), Mì Quảng Bà Mua, Mì Quảng ếch Bếp Trang</td><td class="p-new">35k – 55k</td><td>Ăn sáng 07h–10h</td></tr>
+            <tr><td><span class="pkg-t">Bánh xèo – Nem lụi</span><span class="pkg-d">Vỏ giòn rụm, nước chấm tương đậu phộng béo ngậy</span></td><td>Bánh xèo Bà Dưỡng (Hoàng Diệu), Bánh xèo Cô Mười</td><td class="p-new">60k – 90k/người</td><td>Chiều tối 16h–21h</td></tr>
+            <tr><td><span class="pkg-t">Bánh tráng cuốn thịt heo 2 đầu da</span><span class="pkg-d">Thịt luộc mềm, mắm nêm chuẩn vị Đà Nẵng</span></td><td>Bà Mua, Đại Lộc, Quán Mậu (Đỗ Thúc Tịnh)</td><td class="p-new">80k – 120k/phần</td><td>Ăn trưa / tối</td></tr>
+            <tr><td><span class="pkg-t">Hải sản tươi sống ven biển</span><span class="pkg-d">Nên chọn quán niêm yết giá rõ ràng trên bể</span></td><td>Hải sản Năm Đảnh, Bé Mặn, Mộc Quán (khu Mỹ Khê)</td><td class="p-new">200k – 350k/người</td><td>Ăn tối 18h–21h</td></tr>
+            <tr><td><span class="pkg-t">Ăn vặt Chợ Cồn &amp; Kem bơ</span><span class="pkg-d">Bánh bèo, nậm, lọc, ốc hút, bánh tráng kẹp, kem bơ</span></td><td>Khu ẩm thực Chợ Cồn, Kem bơ Cô Vân (Chợ Bắc Mỹ An)</td><td class="p-new">15k – 35k/món</td><td>14h30 – 17h30</td></tr>
+            <tr><td><span class="pkg-t">Chè sầu Liên</span><span class="pkg-d">Món tráng miệng "quốc dân" của khách du lịch Đà Nẵng</span></td><td>Hệ thống Chè Liên (Hoàng Diệu, Hải Phòng, Lê Thanh Nghị)</td><td class="p-new">30k – 40k/ly</td><td>Cả ngày</td></tr>
+            <tr><td><span class="pkg-t">Cao lầu Hội An</span><span class="pkg-d">Sợi mì vàng dai, thịt xá xíu thơm, tóp mỡ giòn</span></td><td>Cao lầu Không Gian Xanh, Thanh (Thái Phiên), Chợ Hội An</td><td class="p-new">40k – 55k/tô</td><td>Trưa / Chiều</td></tr>
+            <tr><td><span class="pkg-t">Cơm gà Hội An</span><span class="pkg-d">Cơm nấu nước luộc gà vàng óng, gà xé trộn rau răm</span></td><td>Cơm gà Bà Buội (Phan Châu Trinh), Cơm gà Xi, Bà Nga</td><td class="p-new">45k – 65k/đĩa</td><td>Trưa / Tối</td></tr>
+            <tr><td><span class="pkg-t">Bánh mì Phố Cổ</span><span class="pkg-d">Vỏ giòn rụm, nhân pate &amp; sốt gia truyền</span></td><td>Bánh mì Phượng (Phan Châu Trinh), Madam Khánh</td><td class="p-new">25k – 40k/ổ</td><td>Sáng / Chiều</td></tr>
+            <tr><td><span class="pkg-t">Nước Mót thảo mộc</span><span class="pkg-d">Trà sả chanh lá sen giải nhiệt cực đã + check-in Phố Cổ</span></td><td>150 Trần Phú, Phố Cổ Hội An</td><td class="p-new">18k – 20k/ly</td><td>15h00 – 21h00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="font-size:24px;font-weight:900;color:var(--navy);margin-bottom:14px;">2. Lịch trình 3 Ngày 2 Đêm Đà Nẵng – Hội An tối ưu đường đi</h2>
+      <div class="info-box">
+        <h3>Ngày 1: Sun World Bà Nà Hills → Biển Mỹ Khê → Hải sản tối</h3>
+        <ul>
+          <li><strong>07h30:</strong> Ăn sáng Mì Quảng rồi xuất phát lên <a href="ve-ba-na-hills.html" style="color:var(--blue);font-weight:700;">Sun World Bà Nà Hills</a> (chọn Combo Cáp + Buffet từ 1.240k tiết kiệm 140k so với mua lẻ).</li>
+          <li><strong>08h30 – 15h30:</strong> Check-in Cầu Vàng sáng sớm vắng người, ăn Buffet Bốn Mùa, dạo Làng Pháp, chơi Fantasy Park.</li>
+          <li><strong>17h00 – 21h00:</strong> Về tắm biển Mỹ Khê, ăn hải sản tối, dạo Cầu Rồng &amp; Cầu Tình Yêu.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>Ngày 2: Núi Thần Tài → Rừng Dừa 7 Mẫu → Phố Cổ &amp; Show Ký Ức Hội An</h3>
+        <ul>
+          <li><strong>08h00 – 14h00:</strong> Vui chơi tắm khoáng, Onsen, công viên nước &amp; ăn trưa tại <a href="ve-nui-than-tai.html" style="color:var(--blue);font-weight:700;">Núi Thần Tài (Gói Tích Lộc từ 690k)</a>.</li>
+          <li><strong>15h30 – 16h30:</strong> Di chuyển về Cẩm Thanh chèo <a href="ve-rung-dua-7-mau.html" style="color:var(--blue);font-weight:700;">Thuyền thúng Rừng Dừa 7 Mẫu (từ 160k/thúng 2 NL)</a>.</li>
+          <li><strong>17h00 – 18h30:</strong> Dạo Phố Cổ Hội An, uống nước Mót, ăn Cao lầu / Cơm gà.</li>
+          <li><strong>18h45 – 21h00:</strong> Tham quan Công viên Ấn Tượng &amp; xem <a href="ve-ky-uc-hoi-an.html" style="color:var(--blue);font-weight:700;">Show Ký Ức Hội An (từ 530k)</a> rồi về lại Đà Nẵng.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>Ngày 3: Chùa Linh Ứng / Mikazuki 365 → Chợ Hàn mua quà → Ra sân bay</h3>
+        <ul>
+          <li><strong>08h30 – 12h30:</strong> Nếu đi gia đình có trẻ nhỏ hoặc trời nắng/mưa, ghé <a href="ve-mikazuki-365.html" style="color:var(--blue);font-weight:700;">Công viên nước trong nhà Mikazuki 365 (từ 335k)</a> — chỉ cách sân bay 15 phút.</li>
+          <li><strong>13h00 – 15h00:</strong> Ăn bánh tráng cuốn thịt heo, ghé Chợ Hàn / Chợ Cồn mua chả bò, mực rim me rồi ra sân bay.</li>
+        </ul>
+      </div>
+
+      <div class="amber-cta" style="margin-top:24px;padding:24px 28px;">
+        <div>
+          <h2 style="font-size:21px;">Đi nhóm 4 người tiết kiệm ngay 400k – 800k tiền vé!</h2>
+          <p style="font-size:14px;">Nhắn Zalo kèm ngày đi &amp; số lượng người để nhận bảng báo giá gộp vé QR chính hãng rẻ hơn mua tại cổng.</p>
+        </div>
+        <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="btn-navy">Zalo: ${SOCIALS.phoneDisplay}</a>
+      </div>
+    </div>
+
+    <aside class="detail-sticky">
+      ${renderLeadForm('Combo nhiều điểm Đà Nẵng – Hội An', 'Nhận báo giá gộp 3N2Đ')}
+    </aside>
+  </div>`;
+
+fs.writeFileSync(path.join(__dirname, 'cam-nang-an-sap-da-nang-hoi-an.html'), wrapPage({
+  title: 'Cẩm Nang Ăn Sập Đà Nẵng – Hội An & Lịch Trình 3N2Đ | Quà Tặng Miễn Phí',
+  description: 'Lưu ngay bản đồ 12 món ngon phải thử tại Đà Nẵng – Hội An (Mì Quảng, Bánh xèo, Cao lầu, Cơm gà, Nước Mót) kèm lịch trình 3N2Đ và mẹo đặt vé QR tiết kiệm.',
+  prefix: '', active: 'gift', bodyHtml: foodGuideBody
+}), 'utf8');
+
+// =========================================================================
 // 4. BUILD RICH FULL-SCALE OTA HOMEPAGE (index.html)
 // =========================================================================
 const homeSchema = JSON.stringify({
@@ -1034,6 +1123,7 @@ const sitemapEntries = [
   { loc: `${SITE_URL}/`, prio: '1.0', freq: 'weekly' },
   ...ATTRACTIONS.map(a => ({ loc: `${SITE_URL}/${a.slug}.html`, prio: '0.9', freq: 'weekly' })),
   { loc: `${SITE_URL}/lien-he.html`, prio: '0.8', freq: 'monthly' },
+  { loc: `${SITE_URL}/cam-nang-an-sap-da-nang-hoi-an.html`, prio: '0.9', freq: 'weekly' },
   { loc: `${SITE_URL}/blog/`, prio: '0.9', freq: 'weekly' },
   ...posts.map(p => ({ loc: `${SITE_URL}/blog/${p.slug}.html`, prio: '0.8', freq: 'monthly', lastmod: p.date }))
 ];
