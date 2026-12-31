@@ -23,13 +23,18 @@
 
   // 3. Header live search
   const searchCatalog = [
+    { title: 'Tour Bà Nà Hills 1 ngày từ Đà Nẵng (Xe + HDV + Buffet)', price: 'Tour ghép', url: 'tour-ba-na-hills-1-ngay.html' },
+    { title: 'Tour Suối Khoáng Nóng Núi Thần Tài 1 ngày', price: 'Tour ghép', url: 'tour-nui-than-tai-1-ngay.html' },
+    { title: 'Tour Ngũ Hành Sơn – Rừng Dừa 7 Mẫu – Hội An 1 ngày', price: 'Tour ghép', url: 'tour-ngu-hanh-son-rung-dua-hoi-an-1-ngay.html' },
+    { title: 'Tour Đà Nẵng – Bà Nà Hills – Hội An 3 Ngày 2 Đêm', price: 'Trọn gói 3N2Đ', url: 'tour-da-nang-hoi-an-3n2d.html' },
     { title: 'Vé Sun World Bà Nà Hills (Cáp treo & Buffet)', price: 'Từ 960k', url: 've-ba-na-hills.html' },
     { title: 'Vé Công Viên Suối Khoáng Nóng Núi Thần Tài', price: 'Từ 440k', url: 've-nui-than-tai.html' },
     { title: 'Vé Show Ký Ức Hội An (ECO / HIGH / VIP)', price: 'Từ 530k', url: 've-ky-uc-hoi-an.html' },
     { title: 'Vé Thuyền Thúng Rừng Dừa 7 Mẫu Hội An', price: 'Từ 160k', url: 've-rung-dua-7-mau.html' },
     { title: 'Vé Công Viên Nước Mikazuki 365 Đà Nẵng', price: 'Từ 335k', url: 've-mikazuki-365.html' },
+    { title: 'Quà tặng: Bản đồ Ăn Sập & Lịch trình 3N2Đ', price: 'Miễn phí', url: 'cam-nang-an-sap-da-nang-hoi-an.html' },
     { title: 'Cẩm nang kinh nghiệm & Mẹo mua vé tiết kiệm', price: 'Blog SEO', url: 'blog/index.html' },
-    { title: 'Liên hệ đặt vé & Hệ thống kênh chính thức', price: 'Zalo 24/7', url: 'lien-he.html' }
+    { title: 'Giới thiệu & Hệ thống kênh chính thức', price: 'Uy tín', url: 'gioi-thieu.html' }
   ];
   const searchInput = document.getElementById('siteSearchInput');
   const searchBox = document.getElementById('siteSearchResults');
@@ -104,7 +109,16 @@
     });
   });
 
-  // 7. Netlify Identity redirect to /admin
+  // 7. Back-to-top button
+  const btt = document.getElementById('backToTopBtn');
+  if (btt) {
+    window.addEventListener('scroll', () => {
+      btt.classList.toggle('show', window.scrollY > 450);
+    }, { passive: true });
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // 8. Netlify Identity redirect to /admin
   if (window.netlifyIdentity) {
     window.netlifyIdentity.on('init', user => {
       if (!user) {

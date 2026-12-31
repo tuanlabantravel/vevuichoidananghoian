@@ -335,12 +335,11 @@ function renderSiteHeader(prefix = '', active = 'home') {
       <div class="container header-nav-inner">
         <ul class="nav-menu">
           <li><a href="${prefix}index.html"${a('home')}>Trang chủ</a></li>
+          <li><a href="${prefix}tour-du-lich.html"${a('tours')}>Tour du lịch</a></li>
           <li><a href="${prefix}ve-vui-choi.html"${a('catalog')}>Vé vui chơi</a></li>
-          <li><a href="${prefix}ve-ba-na-hills.html"${a('ve-ba-na-hills')}>Bà Nà Hills</a></li>
-          <li><a href="${prefix}ve-nui-than-tai.html"${a('ve-nui-than-tai')}>Núi Thần Tài</a></li>
-          <li><a href="${prefix}ve-ky-uc-hoi-an.html"${a('ve-ky-uc-hoi-an')}>Ký Ức Hội An</a></li>
           <li><a href="${prefix}blog/index.html"${a('blog')}>Cẩm nang</a></li>
           <li><a href="${prefix}cam-nang-an-sap-da-nang-hoi-an.html"${a('gift')}>Bản đồ Ăn Sập</a></li>
+          <li><a href="${prefix}gioi-thieu.html"${a('about')}>Giới thiệu</a></li>
         </ul>
         <div class="nav-actions">
           <a href="${prefix}lien-he.html" class="btn-nav-outline">Liên hệ</a>
@@ -351,14 +350,14 @@ function renderSiteHeader(prefix = '', active = 'home') {
 
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="${prefix}index.html">Trang chủ</a>
-      <a href="${prefix}ve-vui-choi.html">Tất cả vé vui chơi (Đà Nẵng – Hội An)</a>
+      <a href="${prefix}tour-du-lich.html">Tour du lịch Đà Nẵng – Hội An</a>
+      <a href="${prefix}ve-vui-choi.html">Tất cả vé vui chơi QR</a>
       <a href="${prefix}ve-ba-na-hills.html">Vé Sun World Bà Nà Hills</a>
       <a href="${prefix}ve-nui-than-tai.html">Vé Suối Khoáng Núi Thần Tài</a>
       <a href="${prefix}ve-ky-uc-hoi-an.html">Vé Show Ký Ức Hội An</a>
-      <a href="${prefix}ve-rung-dua-7-mau.html">Vé Thuyền Thúng Rừng Dừa 7 Mẫu</a>
-      <a href="${prefix}ve-mikazuki-365.html">Vé Công Viên Nước Mikazuki 365</a>
       <a href="${prefix}blog/index.html">Cẩm nang du lịch (Blog)</a>
       <a href="${prefix}cam-nang-an-sap-da-nang-hoi-an.html">Quà tặng: Bản đồ Ăn Sập &amp; 3N2Đ</a>
+      <a href="${prefix}gioi-thieu.html">Giới thiệu</a>
       <a href="${prefix}lien-he.html">Liên hệ &amp; Mạng xã hội</a>
     </div>
   </header>`;
@@ -382,22 +381,24 @@ function renderSiteFooter(prefix = '') {
         </div>
 
         <div class="footer-col">
-          <h4>Vé vui chơi Đà Nẵng</h4>
+          <h4>Tour &amp; Vé vui chơi</h4>
           <ul>
+            <li><a href="${prefix}tour-du-lich.html">Tour Đà Nẵng – Hội An</a></li>
+            <li><a href="${prefix}ve-vui-choi.html">Tất cả vé vui chơi QR</a></li>
             <li><a href="${prefix}ve-ba-na-hills.html">Vé Sun World Bà Nà Hills</a></li>
             <li><a href="${prefix}ve-nui-than-tai.html">Vé Suối Khoáng Núi Thần Tài</a></li>
-            <li><a href="${prefix}ve-mikazuki-365.html">Vé Công Viên Nước Mikazuki 365</a></li>
-            <li><a href="${prefix}index.html#bang-gia-tong">Bảng giá tổng hợp</a></li>
+            <li><a href="${prefix}ve-ky-uc-hoi-an.html">Vé Show Ký Ức Hội An</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Vé vui chơi Hội An &amp; Cẩm nang</h4>
+          <h4>Thông tin &amp; Chính sách</h4>
           <ul>
-            <li><a href="${prefix}ve-ky-uc-hoi-an.html">Vé Show Ký Ức Hội An</a></li>
-            <li><a href="${prefix}ve-rung-dua-7-mau.html">Vé Thuyền Thúng Rừng Dừa 7 Mẫu</a></li>
-            <li><a href="${prefix}blog/index.html">Cẩm nang du lịch Đà Nẵng – Hội An</a></li>
-            <li><a href="${prefix}lien-he.html">Liên hệ &amp; Câu hỏi thường gặp</a></li>
+            <li><a href="${prefix}gioi-thieu.html">Giới thiệu @vevuichoidananghoian</a></li>
+            <li><a href="${prefix}cam-nang-an-sap-da-nang-hoi-an.html">Quà tặng: Bản đồ Ăn Sập 3N2Đ</a></li>
+            <li><a href="${prefix}blog/index.html">Cẩm nang du lịch (Blog)</a></li>
+            <li><a href="${prefix}dieu-khoan-dat-ve.html">Điều khoản đặt vé &amp; Hoàn hủy</a></li>
+            <li><a href="${prefix}chinh-sach-bao-mat.html">Chính sách bảo mật</a></li>
           </ul>
         </div>
 
@@ -414,13 +415,16 @@ function renderSiteFooter(prefix = '') {
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Vé Vui Chơi Đà Nẵng – Hội An (${SOCIALS.handle}). Vé QR chính hãng giá đại lý.</span>
-        <span>Hỗ trợ đặt vé &amp; lên lịch trình miễn phí mỗi ngày.</span>
+        <span>© 2026 Vé Vui Chơi Đà Nẵng – Hội An (${SOCIALS.handle}). Vé QR chính hãng &amp; Tư vấn tour Đà Nẵng – Hội An.</span>
+        <span><a href="${prefix}dieu-khoan-dat-ve.html">Điều khoản</a> · <a href="${prefix}chinh-sach-bao-mat.html">Bảo mật</a> · <a href="${prefix}lien-he.html">Liên hệ</a></span>
       </div>
     </div>
   </footer>
 
   <div class="float-actions">
+    <button type="button" id="backToTopBtn" class="back-top-btn" aria-label="Lên đầu trang">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
     <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="float-zalo-btn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       Zalo: ${SOCIALS.phoneDisplay}
@@ -1024,6 +1028,335 @@ fs.writeFileSync(path.join(__dirname, 'cam-nang-an-sap-da-nang-hoi-an.html'), wr
 }), 'utf8');
 
 // =========================================================================
+// 3C. BUILD TOURS CATALOG + 4 DEDICATED TOUR DETAIL PAGES
+// =========================================================================
+const TOURS = [
+  {
+    slug: 'tour-ba-na-hills-1-ngay',
+    type: 'Tour 1 ngày',
+    badge: 'Hằng ngày · Tour ghép',
+    title: 'Tour Bà Nà Hills 1 Ngày Từ Đà Nẵng (Đưa Đón + Buffet)',
+    duration: '1 ngày (07:30 – 16:30)',
+    transport: 'Xe du lịch đưa đón tận khách sạn Đà Nẵng',
+    summary: 'Hành trình trọn gói khám phá Cầu Vàng, Làng Pháp, vườn hoa Le Jardin, Fantasy Park và thưởng thức Buffet trưa hơn 80 món trên đỉnh núi Chúa mà không cần lo tự đặt xe hay xếp hàng.',
+    seoDesc: 'Đặt Tour Bà Nà Hills 1 ngày khởi hành hằng ngày từ Đà Nẵng: xe đưa đón tận khách sạn, hướng dẫn viên, vé cáp treo khứ hồi và buffet trưa. Nhận báo giá tốt qua Zalo.',
+    photos: ['assets/photos/bana-aerial.jpg', 'assets/photos/bana-golden-clouds.jpg', 'assets/photos/bana-french-village.jpg', 'assets/photos/bana-golden-walkway.jpg', 'assets/photos/danang-dragon-street.jpg'],
+    timeline: [
+      { time: '07:30 – 08:00', title: 'Đón khách tại khách sạn trung tâm Đà Nẵng', desc: 'Xe du lịch đời mới và hướng dẫn viên đón đoàn khởi hành đi khu du lịch Sun World Bà Nà Hills.' },
+      { time: '09:00 – 11:30', title: 'Lên cáp treo · Check-in Cầu Vàng & Vườn hoa', desc: 'Đi tuyến cáp treo đạt kỷ lục thế giới, chụp ảnh Cầu Vàng, dạo vườn hoa Le Jardin D\'Amour, Chùa Linh Ứng và Hầm rượu Debay (tự túc vé hầm rượu).' },
+      { time: '11:30 – 13:00', title: 'Dùng Buffet trưa tại nhà hàng trên đỉnh Bà Nà', desc: 'Thưởng thức thực đơn buffet phong phú Á – Âu và nghỉ ngơi thư giãn.' },
+      { time: '13:00 – 15:30', title: 'Khám phá Làng Pháp & Fantasy Park', desc: 'Tự do vui chơi các trò chơi trong nhà tại Fantasy Park, tham quan Quảng trường Nhật Thực và Làng Pháp cổ kính.' },
+      { time: '15:30 – 16:30', title: 'Xuống cáp treo · Trả khách về Đà Nẵng', desc: 'Xe đưa đoàn về lại khách sạn trung tâm Đà Nẵng, kết thúc chương trình.' }
+    ],
+    included: ['Xe du lịch máy lạnh đưa đón 2 chiều tại trung tâm Đà Nẵng', 'Hướng dẫn viên nhiệt tình theo suốt hành trình', 'Vé cáp treo khứ hồi Sun World Bà Nà Hills', 'Buffet trưa theo chương trình (nếu chọn gói có ăn)', 'Nước suối & bảo hiểm du lịch theo tour'],
+    excluded: ['Chi phí cá nhân, đồ uống gọi thêm ngoài chương trình', 'Vé Bảo tàng sáp, Hầm rượu Debay, Máng trượt, trò chơi có thưởng', 'Thuế VAT (nếu xuất hóa đơn theo yêu cầu)']
+  },
+  {
+    slug: 'tour-nui-than-tai-1-ngay',
+    type: 'Tour 1 ngày',
+    badge: 'Hằng ngày · Gia đình yêu thích',
+    title: 'Tour Suối Khoáng Nóng Núi Thần Tài 1 Ngày Từ Đà Nẵng',
+    duration: '1 ngày (08:00 – 16:30)',
+    transport: 'Xe du lịch đưa đón tận khách sạn Đà Nẵng',
+    summary: 'Ngày nghỉ dưỡng trọn vẹn giữa thiên nhiên Bà Nà Núi Chúa: tắm khoáng nóng, Onsen chuẩn Nhật, công viên nước, công viên khủng long Jura Park và ăn trưa ngon miệng.',
+    seoDesc: 'Tour Núi Thần Tài 1 ngày khởi hành hằng ngày từ Đà Nẵng gồm xe đưa đón, hướng dẫn viên, vé vào cổng trọn gói tắm khoáng Onsen, công viên nước và ăn trưa.',
+    photos: ['assets/photos/vietnam-hot-spring-mud.jpg', 'assets/photos/danang-aerial-coast.jpg', 'assets/photos/danang-coastal-city.jpg', 'assets/photos/danang-thuan-phuoc.jpg', 'assets/photos/danang-dragon-blue.jpg'],
+    timeline: [
+      { time: '08:00 – 08:30', title: 'Đón khách tại Đà Nẵng khởi hành đi Hòa Vang', desc: 'Xe đón tận khách sạn, di chuyển khoảng 45 phút đến khu bảo tồn thiên nhiên Bà Nà Núi Chúa.' },
+      { time: '09:15 – 11:30', title: 'Công viên nước · Đền Thần Tài · Công viên Khủng Long', desc: 'Di chuyển bằng xe điện nội khu, vui chơi đường trượt nước, dòng sông lười và chụp ảnh tại Jura Park.' },
+      { time: '11:30 – 13:30', title: 'Ăn trưa & Nghỉ ngơi tại nhà hàng', desc: 'Thưởng thức bữa trưa nóng hổi theo gói tour đã chọn.' },
+      { time: '13:30 – 15:30', title: 'Tắm khoáng nóng · Tháp Onsen Nhật Bản · Tắm bùn', desc: 'Thư giãn ngâm khoáng nóng, xông hơi khô/ướt, thưởng thức trứng trường thọ (tắm bùn nâng cấp theo nhu cầu).' },
+      { time: '15:30 – 16:30', title: 'Tắm tráng · Xe đưa về lại Đà Nẵng', desc: 'Kết thúc ngày thư giãn nhẹ nhàng, trả khách tại khách sạn.' }
+    ],
+    included: ['Xe du lịch đưa đón 2 chiều tận nơi tại Đà Nẵng', 'Hướng dẫn viên hỗ trợ check-in và chăm sóc đoàn', 'Vé vào cổng Núi Thần Tài (khoáng nóng, Onsen, công viên nước, khủng long, phim 9D–12D)', 'Bữa trưa theo chương trình tour', 'Nước suối & bảo hiểm du lịch'],
+    excluded: ['Dịch vụ tắm bùn khoáng, tắm trà/sữa/rượu vang (có thể đăng ký thêm giá ưu đãi)', 'Thuê Bungalow nghỉ riêng và chi phí cá nhân', 'Thuế VAT']
+  },
+  {
+    slug: 'tour-ngu-hanh-son-rung-dua-hoi-an-1-ngay',
+    type: 'Tour 1 ngày',
+    badge: 'Khởi hành chiều · Siêu hot',
+    title: 'Tour Ngũ Hành Sơn – Rừng Dừa 7 Mẫu – Phố Cổ Hội An 1 Ngày',
+    duration: 'Nửa ngày chiều tối (14:00 – 21:00)',
+    transport: 'Xe du lịch đưa đón tận khách sạn Đà Nẵng',
+    summary: 'Tuyến tour chiều tối bán chạy nhất Đà Nẵng: leo Ngũ Hành Sơn, chèo thuyền thúng Rừng Dừa 7 Mẫu xem múa thúng, ăn tối đặc sản và dạo Phố Cổ Hội An lung linh đèn lồng.',
+    seoDesc: 'Tour Ngũ Hành Sơn – Rừng Dừa 7 Mẫu – Phố Cổ Hội An khởi hành hằng ngày lúc 14h từ Đà Nẵng. Bao gồm xe đưa đón, HDV, vé thuyền thúng và bữa tối đặc sản Hội An.',
+    photos: ['assets/photos/basket-hd.jpg', 'assets/photos/danang-aerial-coast.jpg', 'assets/photos/hoian-street-color.jpg', 'assets/photos/hoian-lantern-festival.jpg', 'assets/photos/hoian-boat-night.jpg'],
+    timeline: [
+      { time: '14:00 – 14:30', title: 'Đón khách tại Đà Nẵng · Tham quan Ngũ Hành Sơn', desc: 'Khám phá động Huyền Không, chùa Linh Ứng Non Nước và làng đá mỹ nghệ truyền thống.' },
+      { time: '15:45 – 16:45', title: 'Chèo thuyền thúng Rừng Dừa 7 Mẫu (Cẩm Thanh)', desc: 'Ngồi thuyền thúng len lỏi trong rừng dừa nước xanh mát, xem nghệ nhân múa thúng xoay vòng và quăng chài.' },
+      { time: '17:15 – 18:30', title: 'Dùng bữa tối đặc sản Hội An', desc: 'Thưởng thức cao lầu, cơm gà, bánh bao bánh vạc đậm vị phố cổ.' },
+      { time: '18:30 – 20:30', title: 'Dạo Phố Cổ Hội An lên đèn · Thả hoa đăng', desc: 'Tự do chụp ảnh Chùa Cầu, phố đèn lồng sông Hoài (có thể kết hợp nâng cấp xem Show Ký Ức Hội An).' },
+      { time: '20:30 – 21:15', title: 'Xe đưa đoàn về lại trung tâm Đà Nẵng', desc: 'Trả khách tại khách sạn, kết thúc hành trình.' }
+    ],
+    included: ['Xe du lịch đưa đón 2 chiều từ Đà Nẵng', 'Hướng dẫn viên thuyết minh suốt tuyến', 'Vé tham quan Ngũ Hành Sơn & Vé thuyền thúng Rừng Dừa 7 Mẫu', 'Bữa tối đặc sản Hội An theo thực đơn tour', 'Nước suối & bảo hiểm du lịch'],
+    excluded: ['Vé thang máy Ngũ Hành Sơn (nếu không đi bộ)', 'Vé Show Ký Ức Hội An & thuyền thả hoa đăng sông Hoài (tự chọn thêm)', 'Chi phí cá nhân & thuế VAT']
+  },
+  {
+    slug: 'tour-da-nang-hoi-an-3n2d',
+    type: 'Tour dài ngày',
+    badge: '3N2Đ · Trọn gói tối ưu',
+    title: 'Tour Đà Nẵng – Bà Nà Hills – Hội An 3 Ngày 2 Đêm',
+    duration: '3 ngày 2 đêm',
+    transport: 'Xe du lịch đưa đón sân bay & suốt tuyến',
+    summary: 'Lịch trình vàng 3N2Đ dành cho gia đình, nhóm bạn hoặc đoàn công ty: đi trọn Bà Nà Hills, Núi Thần Tài / Sơn Trà, Rừng Dừa 7 Mẫu và Phố Cổ Hội An không bị ngược đường.',
+    seoDesc: 'Tour Đà Nẵng – Bà Nà Hills – Hội An 3 ngày 2 đêm trọn gói (có nhận thiết kế tour riêng cho gia đình & công ty). Liên hệ Zalo 0329 327 491 nhận báo giá chi tiết.',
+    photos: ['assets/photos/danang-dragon-street.jpg', 'assets/photos/bana-golden-clouds.jpg', 'assets/photos/hoian-lantern-festival.jpg', 'assets/photos/basket-hd.jpg', 'assets/photos/vietnam-hot-spring-mud.jpg'],
+    timeline: [
+      { time: 'Ngày 1', title: 'Đón sân bay Đà Nẵng · Sơn Trà · Ngũ Hành Sơn · Hội An', desc: 'Nhận phòng khách sạn, chiều tham quan bán đảo Sơn Trà, Ngũ Hành Sơn, chèo thuyền thúng Rừng Dừa 7 Mẫu và dạo Phố Cổ Hội An buổi tối.' },
+      { time: 'Ngày 2', title: 'Trọn ngày Sun World Bà Nà Hills · Tắm biển Mỹ Khê', desc: 'Khởi hành sớm chinh phục Cầu Vàng, Làng Pháp, dùng Buffet trưa Bốn Mùa, vui chơi Fantasy Park; chiều về tắm biển Mỹ Khê & tự do thưởng thức hải sản.' },
+      { time: 'Ngày 3', title: 'Núi Thần Tài hoặc Mikazuki 365 · Mua đặc sản · Tiễn sân bay', desc: 'Tự chọn thư giãn khoáng nóng Núi Thần Tài / Công viên nước trong nhà Mikazuki 365, ghé Chợ Hàn mua quà đặc sản và xe tiễn sân bay.' }
+    ],
+    included: ['Xe du lịch đưa đón sân bay và tham quan theo lịch trình', 'Khách sạn 3–4 sao trung tâm / gần biển Mỹ Khê (2 đêm)', 'Các bữa ăn chính theo chương trình & Buffet trưa Bà Nà', 'Vé tham quan & hướng dẫn viên địa phương', 'Nước suối & bảo hiểm du lịch'],
+    excluded: ['Vé máy bay / tàu hỏa khứ hồi đến Đà Nẵng', 'Chi phí cá nhân, phụ thu phòng đơn & thuế VAT', 'Các dịch vụ ngoài chương trình (Show Ký Ức Hội An có thể ghép thêm giá đại lý)']
+  }
+];
+
+const tourCardsHtml = TOURS.map(t => `
+  <article class="ticket-card" data-type="${escapeHtml(t.type)}">
+    <a href="${t.slug}.html" class="ticket-thumb">
+      <img src="${t.photos[0]}" alt="${escapeHtml(t.title)}" loading="lazy" />
+      <span class="ticket-save">${escapeHtml(t.badge)}</span>
+    </a>
+    <div class="ticket-body">
+      <span class="lbt-tag">${escapeHtml(t.duration)}</span>
+      <h3><a href="${t.slug}.html">${escapeHtml(t.title)}</a></h3>
+      <p class="ticket-meta">${escapeHtml(t.transport)}</p>
+      <div class="ticket-price-row">
+        <div class="price-from"><small>Giá ưu đãi</small><strong>Nhắn Zalo báo giá</strong></div>
+        <a href="${t.slug}.html" class="btn-card-sm">Xem lịch trình →</a>
+      </div>
+    </div>
+  </article>`).join('');
+
+const tourCatalogBody = `
+  <section class="hero-ota" style="min-height:420px;">
+    <div class="hero-slides"><div class="hero-slide active"><img src="assets/photos/danang-dragon-street.jpg" alt="Tour du lịch Đà Nẵng Hội An" /></div></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner" style="padding:40px 0;">
+      <div class="hero-copy">
+        <div class="breadcrumb" style="color:rgba(255,255,255,0.82);"><a href="index.html">Trang chủ</a> / <span>Tour du lịch</span></div>
+        <h1 style="font-size:clamp(28px,3.6vw,44px);">Tour Du Lịch Đà Nẵng – Hội An</h1>
+        <p>Tour ghép hằng ngày và tour thiết kế riêng cho gia đình, nhóm bạn, công ty. Báo giá rõ ràng theo ngày đi — nhận tư vấn ghép lịch trình miễn phí qua Zalo.</p>
+      </div>
+      ${renderLeadForm('Combo nhiều điểm Đà Nẵng – Hội An', 'Nhận báo giá Tour theo ngày đi')}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-header" style="margin-bottom:20px;">
+        <div>
+          <div class="sec-eyebrow">Khởi hành hằng ngày từ Đà Nẵng</div>
+          <h2>Các Chương Trình Tour Phổ Biến Nhất</h2>
+        </div>
+        <span style="font-size:14px;color:var(--muted);font-weight:600;">${TOURS.length} chương trình tiêu biểu</span>
+      </div>
+      <div class="filter-pills" id="tourFilter">
+        <button type="button" class="filter-pill active" data-type="ALL">Tất cả (${TOURS.length})</button>
+        <button type="button" class="filter-pill" data-type="Tour 1 ngày">Tour 1 ngày (3)</button>
+        <button type="button" class="filter-pill" data-type="Tour dài ngày">Tour 3N2Đ (1)</button>
+      </div>
+      <div class="ticket-grid" id="tourGrid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));">${tourCardsHtml}</div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('#tourFilter .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tourFilter .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tp = btn.dataset.type;
+        document.querySelectorAll('#tourGrid .ticket-card').forEach(card => {
+          card.style.display = (tp === 'ALL' || card.dataset.type === tp) ? '' : 'none';
+        });
+      });
+    });
+  </script>`;
+
+fs.writeFileSync(path.join(__dirname, 'tour-du-lich.html'), wrapPage({
+  title: 'Tour Du Lịch Đà Nẵng – Hội An 2027 | Tour Ghép 1 Ngày & 3N2Đ',
+  description: 'Đặt Tour Bà Nà Hills 1 ngày, Tour Núi Thần Tài 1 ngày, Tour Ngũ Hành Sơn – Rừng Dừa – Hội An và Tour Đà Nẵng 3N2Đ khởi hành hằng ngày. Tư vấn miễn phí qua Zalo.',
+  prefix: '', active: 'tours', bodyHtml: tourCatalogBody
+}), 'utf8');
+
+for (const t of TOURS) {
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'TouristTrip',
+    name: t.title, description: t.seoDesc,
+    touristType: ['Gia đình', 'Cặp đôi', 'Nhóm bạn', 'Đoàn công ty']
+  });
+  const bodyHtml = `
+    <div class="container">
+      <div class="sp-head">
+        <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="tour-du-lich.html">Tour du lịch</a> / <span>${escapeHtml(t.type)}</span></div>
+        <h1>${escapeHtml(t.title)}</h1>
+        <div class="sp-meta">
+          <span class="lbt-tag" style="margin:0;">${escapeHtml(t.badge)}</span>
+          <span class="rating"><span>★</span> 4,9/5</span>
+          <span>Thời lượng: ${escapeHtml(t.duration)}</span>
+          <span>${escapeHtml(t.transport)}</span>
+        </div>
+      </div>
+
+      <div class="bento-gallery">
+        <div class="bento-main"><img src="${t.photos[0]}" alt="${escapeHtml(t.title)}" /></div>
+        <div class="bento-sub">
+          <img src="${t.photos[1]}" alt="${escapeHtml(t.title)} 2" loading="lazy" />
+          <img src="${t.photos[2]}" alt="${escapeHtml(t.title)} 3" loading="lazy" />
+          <img src="${t.photos[3]}" alt="${escapeHtml(t.title)} 4" loading="lazy" />
+          <img src="${t.photos[4]}" alt="${escapeHtml(t.title)} 5" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="sp-layout">
+        <div>
+          <nav class="sp-tabs" aria-label="Mục lục tour">
+            <a href="#tong-quan" class="active">Tổng quan</a>
+            <a href="#lich-trinh-tour">Lịch trình chi tiết</a>
+            <a href="#bao-gom">Bao gồm &amp; Không bao gồm</a>
+            <a href="#hoi-dap-tour">Hỏi đáp</a>
+          </nav>
+
+          <section id="tong-quan" class="sp-block">
+            <h2>Điểm nổi bật của chương trình</h2>
+            <p style="font-size:15px;color:var(--text);margin-bottom:16px;">${escapeHtml(t.summary)}</p>
+            <div class="highlight-grid">
+              <div class="highlight-item"><b>✓</b><span>Xe du lịch đời mới đón trả tận nơi tại trung tâm Đà Nẵng</span></div>
+              <div class="highlight-item"><b>✓</b><span>Hướng dẫn viên địa phương nhiệt tình, am hiểu tuyến điểm</span></div>
+              <div class="highlight-item"><b>✓</b><span>Báo giá minh bạch theo ngày đi — hỗ trợ ghép đoàn hoặc thiết kế tour riêng</span></div>
+              <div class="highlight-item"><b>✓</b><span>Tư vấn so sánh thẳng: đi tour trọn gói hay mua vé QR tự túc lợi hơn cho đoàn bạn</span></div>
+            </div>
+          </section>
+
+          <section id="lich-trinh-tour" class="sp-block">
+            <h2>Lịch trình chi tiết</h2>
+            <div class="timeline">
+              ${t.timeline.map(step => `<div class="tl-item"><span class="tl-time">${escapeHtml(step.time)}</span><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.desc)}</p></div>`).join('')}
+            </div>
+          </section>
+
+          <section id="bao-gom" class="sp-block">
+            <h2>Dịch vụ bao gồm &amp; Không bao gồm</h2>
+            <div class="inc-exc-grid">
+              <div class="inc-box"><h3>✓ Giá tour bao gồm</h3><ul>${t.included.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>
+              <div class="exc-box"><h3>✕ Giá tour không bao gồm</h3><ul>${t.excluded.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>
+            </div>
+          </section>
+
+          <section id="hoi-dap-tour" class="sp-block">
+            <h2>Hỏi đáp nhanh về đặt tour</h2>
+            <div class="faq-list">
+              <details open><summary>Đi nhóm gia đình nên đặt tour ghép hay tự đi mua vé QR?</summary><p>Nếu đoàn có 2–3 người không muốn tự thuê xe, đặt tour ghép rất tiện và tiết kiệm. Nếu đoàn từ 4–6 người thích chủ động thời gian, bạn có thể thuê xe riêng + đặt vé QR đại lý của chúng tôi để tiết kiệm hơn. Nhắn Zalo ${SOCIALS.phoneDisplay} để mình tính giúp cả 2 phương án!</p></details>
+              <details><summary>Tour có đón tại khách sạn khu vực biển Mỹ Khê không?</summary><p>Có. Xe tour đón trả miễn phí tại hầu hết khách sạn khu vực trung tâm thành phố và dọc biển Mỹ Khê (Đà Nẵng).</p></details>
+            </div>
+          </section>
+        </div>
+
+        <aside class="sp-aside">
+          <div class="aside-price-box">
+            <small>Giá tour ghép / tour riêng</small>
+            <div class="big-price" style="font-size:23px;">Báo giá ưu đãi theo ngày</div>
+            <a href="${SOCIALS.zalo}" target="_blank" rel="noopener" class="lead-submit" style="display:flex;align-items:center;justify-content:center;">Nhận báo giá qua Zalo</a>
+            <p style="font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center;">Tư vấn minh bạch · Không phát sinh phí ẩn</p>
+          </div>
+          <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px;">Gửi yêu cầu báo giá tour</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Nhận báo giá chuẩn theo ngày đi &amp; số lượng khách.</p>
+          <form class="js-zalo-form">
+            <input type="hidden" name="dest" value="${escapeHtml(t.title)}" />
+            <div class="form-field"><label>Ngày khởi hành dự kiến</label><input type="date" name="date" /></div>
+            <div class="form-2col">
+              <div class="form-field"><label>Người lớn</label><input type="number" name="adults" min="1" value="2" /></div>
+              <div class="form-field"><label>Trẻ em</label><input type="number" name="kids" min="0" value="0" /></div>
+            </div>
+            <button type="submit" class="lead-submit-blue">Nhắn Zalo nhận lịch trình &amp; giá</button>
+            <div class="toast-msg">Đã sao chép sẵn nội dung hỏi giá! Bạn chỉ cần bấm Dán vào khung chat Zalo đang mở nhé.</div>
+            <div class="lead-foot">Hotline / Zalo: <strong>${SOCIALS.phoneDisplay}</strong></div>
+          </form>
+        </aside>
+      </div>
+    </div>`;
+
+  fs.writeFileSync(path.join(__dirname, `${t.slug}.html`), wrapPage({
+    title: `${t.title} | Vé Vui Chơi Đà Nẵng – Hội An`,
+    description: t.seoDesc, prefix: '', active: 'tours', schemaJson: schema, bodyHtml
+  }), 'utf8');
+}
+
+// =========================================================================
+// 3D. BUILD TRUST & LEGAL PAGES (gioi-thieu, chinh-sach-bao-mat, dieu-khoan)
+// =========================================================================
+const aboutBody = `
+  <section class="sec sec-ice" style="padding:48px 0;">
+    <div class="container">
+      <div class="sec-eyebrow">Về chúng tôi</div>
+      <h1 style="font-size:clamp(28px,3.6vw,40px);font-weight:800;color:var(--navy);margin-bottom:10px;">Vé Vui Chơi Đà Nẵng – Hội An (${SOCIALS.handle})</h1>
+      <p style="color:var(--muted);max-width:720px;font-size:15.5px;">Kênh đại lý xuất vé điện tử QR chính hãng và tư vấn lịch trình du lịch Đà Nẵng – Hội An thực tế, minh bạch giá và tối ưu chi phí cho khách tự túc, gia đình và đoàn công ty.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container">
+      <div class="kpi-bar">
+        <div class="kpi-item"><strong>3 phút</strong><span>Xuất vé QR chính hãng trực tiếp qua Zalo</span></div>
+        <div class="kpi-item"><strong>5 điểm hot</strong><span>Bà Nà, Núi Thần Tài, Ký Ức Hội An, Rừng Dừa, Mikazuki</span></div>
+        <div class="kpi-item"><strong>Minh bạch</strong><span>Báo đúng giá theo ngày, chỉ rõ quy định giấy tờ &amp; hoàn hủy</span></div>
+        <div class="kpi-item"><strong>24/7</strong><span>Hỗ trợ người thật trước, trong và sau chuyến đi</span></div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><h3>100% Vé QR chính hãng</h3><p>Mọi mã vé QR đều được xuất trực tiếp trên hệ thống đại lý B2B chính thức, quét thẳng qua cổng kiểm soát mà không cần xếp hàng đổi vé giấy.</p></div>
+        <div class="why-card"><h3>Tư vấn như người đi trước</h3><p>Không bán bằng mọi giá — chúng tôi luôn tư vấn rõ khi nào nên mua Combo Buffet, khi nào nên đi Bà Nà by Night hoặc tách ngày đi Núi Thần Tài để đoàn bạn đỡ tốn nhất.</p></div>
+        <div class="why-card"><h3>Hệ sinh thái đồng bộ</h3><p>Minh bạch thông tin trên Website, Facebook Fanpage, Instagram, Threads, TikTok (cùng username <strong>${SOCIALS.handle}</strong>) và Zalo <strong>${SOCIALS.phoneDisplay}</strong>.</p></div>
+      </div>
+    </div>
+  </section>`;
+
+fs.writeFileSync(path.join(__dirname, 'gioi-thieu.html'), wrapPage({
+  title: 'Giới Thiệu Vé Vui Chơi Đà Nẵng – Hội An (@vevuichoidananghoian)',
+  description: 'Tìm hiểu về hệ thống đặt vé QR chính hãng và tư vấn lịch trình Đà Nẵng – Hội An giá đại lý ưu đãi @vevuichoidananghoian.',
+  prefix: '', active: 'about', bodyHtml: aboutBody
+}), 'utf8');
+
+const privacyBody = `
+  <section class="sec sec-ice" style="padding:44px 0;">
+    <div class="container">
+      <div class="sec-eyebrow">Chính sách minh bạch</div>
+      <h1 style="font-size:clamp(26px,3.2vw,36px);font-weight:800;color:var(--navy);">Chính Sách Bảo Mật Thông Tin Khách Hàng</h1>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container" style="max-width:860px;">
+      <div class="info-box"><h3>1. Mục đích thu thập thông tin</h3><p style="font-size:14.5px;color:var(--text);">Chúng tôi chỉ tiếp nhận các thông tin cần thiết (tên liên hệ, số Zalo/điện thoại, ngày tham quan, số lượng khách) khi bạn chủ động nhắn tin đặt vé hoặc yêu cầu tư vấn nhằm mục đích báo giá chính xác, xuất mã vé điện tử QR và hỗ trợ trong suốt chuyến đi.</p></div>
+      <div class="info-box"><h3>2. Cam kết bảo mật &amp; Không chia sẻ dữ liệu</h3><p style="font-size:14.5px;color:var(--text);">Thông tin của quý khách được bảo mật tuyệt đối, chỉ sử dụng cho giao dịch đặt vé/tour theo yêu cầu và không bán, trao đổi hay chia sẻ cho bên thứ ba ngoài đơn vị cung cấp dịch vụ du lịch liên quan.</p></div>
+      <div class="info-box"><h3>3. Liên hệ hỗ trợ về dữ liệu</h3><p style="font-size:14.5px;color:var(--text);">Mọi yêu cầu chỉnh sửa hoặc xóa thông tin liên hệ, quý khách vui lòng nhắn trực tiếp qua Zalo chính thức: <strong>${SOCIALS.phoneDisplay}</strong>.</p></div>
+    </div>
+  </section>`;
+
+fs.writeFileSync(path.join(__dirname, 'chinh-sach-bao-mat.html'), wrapPage({
+  title: 'Chính Sách Bảo Mật | Vé Vui Chơi Đà Nẵng – Hội An',
+  description: 'Chính sách bảo mật thông tin khách hàng khi đặt vé vui chơi QR và tour du lịch tại Vé Vui Chơi Đà Nẵng – Hội An.',
+  prefix: '', active: 'about', bodyHtml: privacyBody
+}), 'utf8');
+
+const termsBody = `
+  <section class="sec sec-ice" style="padding:44px 0;">
+    <div class="container">
+      <div class="sec-eyebrow">Quy định minh bạch</div>
+      <h1 style="font-size:clamp(26px,3.2vw,36px);font-weight:800;color:var(--navy);">Điều Khoản Đặt Vé &amp; Chính Sách Hoàn Hủy</h1>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container" style="max-width:860px;">
+      <div class="info-box"><h3>1. Quy trình xác nhận &amp; Xuất vé QR</h3><ul><li>Giá vé áp dụng theo đúng ngày tham quan (ngày thường, cuối tuần hoặc Lễ Tết có thể khác nhau).</li><li>Vé điện tử QR được xuất và gửi qua Zalo trong vòng 3–5 phút ngay sau khi xác nhận thanh toán.</li><li>Quý khách vui lòng kiểm tra kỹ ngày sử dụng, hạng vé và số lượng ngay khi nhận mã QR.</li></ul></div>
+      <div class="info-box"><h3>2. Quy định giấy tờ &amp; Chiều cao tại cổng</h3><ul><li>Khách mua vé ưu đãi địa phương (Đà Nẵng / Huế / Quảng Ngãi) hoặc gói FIRST 18–25 bắt buộc mang theo <strong>CCCD gốc có ảnh</strong> (trẻ em mang giấy khai sinh gốc).</li><li>Giá vé trẻ em tại các khu vui chơi được tính theo <strong>chiều cao thực tế đo tại cổng</strong>.</li></ul></div>
+      <div class="info-box"><h3>3. Chính sách hoàn, hủy và điều kiện thời tiết</h3><ul><li>Chính sách hoàn/đổi vé tuân theo quy định chính thức của từng khu du lịch (ví dụ: Voucher ẩm thực Bà Nà Hills không hỗ trợ hoàn hủy).</li><li>Trường hợp khu du lịch thông báo tạm dừng đón khách do thiên tai/bão lớn, chúng tôi hỗ trợ liên hệ đối tác xử lý đổi ngày hoặc hoàn tiền theo đúng chính sách khu du lịch ban hành.</li></ul></div>
+    </div>
+  </section>`;
+
+fs.writeFileSync(path.join(__dirname, 'dieu-khoan-dat-ve.html'), wrapPage({
+  title: 'Điều Khoản Đặt Vé & Hoàn Hủy | Vé Vui Chơi Đà Nẵng – Hội An',
+  description: 'Quy định đặt vé QR, giấy tờ địa phương, chiều cao trẻ em và chính sách hoàn hủy minh bạch tại Vé Vui Chơi Đà Nẵng – Hội An.',
+  prefix: '', active: 'about', bodyHtml: termsBody
+}), 'utf8');
+
+// =========================================================================
 // 4. BUILD RICH FULL-SCALE OTA HOMEPAGE (index.html)
 // =========================================================================
 const homeSchema = JSON.stringify({
@@ -1148,23 +1481,38 @@ const homeBody = `
     </div>
   </div>
 
-  <!-- 3. BEST-SELLING QR TICKETS (5 CARDS WITH DEDICATED PAGES) -->
+  <!-- 3. BEST-SELLING QR TICKETS (6 CARDS) -->
   <section id="ve-ban-chay" class="sec sec-ice">
     <div class="container">
       <div class="sec-header">
         <div>
-          <div class="sec-eyebrow">Vé vui chơi bán chạy</div>
+          <div class="sec-eyebrow">Vé vui chơi QR bán chạy</div>
           <h2>5 Điểm Vui Chơi Hot Nhất Đà Nẵng – Hội An</h2>
           <p>Bấm vào từng điểm để xem đầy đủ bảng giá, dịch vụ bao gồm và lưu ý thực tế trước khi đi.</p>
         </div>
-        <a href="#bang-gia-tong" class="btn-pill-outline">So sánh bảng giá nhanh ↓</a>
+        <a href="ve-vui-choi.html" class="btn-pill-outline">Xem tất cả vé →</a>
       </div>
       <div class="ticket-grid">${bestSellerCards}</div>
     </div>
   </section>
 
-  <!-- 4. TRAVELER SEGMENTS (BẠN ĐI CÙNG AI?) -->
+  <!-- 3B. BEST-SELLING TOURS (LIKE LABANTOUR) -->
   <section class="sec">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">Tour du lịch Đà Nẵng – Hội An</div>
+          <h2>Tour Ghép Hằng Ngày &amp; Lịch Trình 3N2Đ</h2>
+          <p>Xe đưa đón tận khách sạn Đà Nẵng, hướng dẫn viên địa phương, báo giá minh bạch theo ngày đi.</p>
+        </div>
+        <a href="tour-du-lich.html" class="btn-pill-outline">Xem tất cả tour →</a>
+      </div>
+      <div class="ticket-grid" style="grid-template-columns:repeat(auto-fill,minmax(265px,1fr));">${tourCardsHtml}</div>
+    </div>
+  </section>
+
+  <!-- 4. TRAVELER SEGMENTS (BẠN ĐI CÙNG AI?) -->
+  <section class="sec sec-ice">
     <div class="container">
       <div class="sec-header">
         <div>
@@ -1235,8 +1583,44 @@ const homeBody = `
     </div>
   </section>
 
-  <!-- 7. TRAVEL GUIDE / BLOG SECTION (AUTO-UPDATED BY DECAP CMS) -->
+  <!-- 6B. CUSTOMER REVIEWS -->
   <section class="sec sec-ice">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">Đánh giá thực tế</div>
+          <h2>Khách Hàng Nói Gì Khi Đặt Vé Qua ${SOCIALS.handle}</h2>
+        </div>
+        <span class="lbt-tag" style="margin:0;padding:8px 16px;font-size:13.5px;">★ 4,9/5 · Hài lòng về tốc độ xuất vé QR</span>
+      </div>
+      <div class="review-grid">
+        <div class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p>"Nhóm mình 6 người đi Bà Nà Hills, đặt Combo Cáp + Buffet qua Zalo đỡ được hơn 350k so với mua tại cổng. Nhận mã QR trong 3 phút, tới ga quét thẳng không phải xếp hàng nắng nôi."</p>
+          </div>
+          <div class="review-author"><strong>Anh Minh Hoàng</strong><span>Khách gia đình từ Hà Nội · Đặt Combo Bà Nà</span></div>
+        </div>
+        <div class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p>"Bạn tư vấn cực có tâm, nhắc kỹ vụ mang CCCD gốc cho ba mẹ mình ở Đà Nẵng và gợi ý đi Rừng Dừa 7 Mẫu lúc 15h30 rồi sang Show Ký Ức Hội An cực hợp lý, không bị mệt."</p>
+          </div>
+          <div class="review-author"><strong>Chị Thảo Nhi</strong><span>Nhóm bạn từ TP.HCM · Đặt Hội An &amp; Núi Thần Tài</span></div>
+        </div>
+        <div class="review-card">
+          <div>
+            <div class="review-stars">★★★★★</div>
+            <p>"Đặt Gói Tích Lộc Núi Thần Tài và vé Mikazuki cho cả nhà có 2 bé nhỏ. Giá rõ ràng trước khi chuyển khoản, gửi luôn file bản đồ quán ăn ngon ở Đà Nẵng rất hữu ích."</p>
+          </div>
+          <div class="review-author"><strong>Gia đình chị Lan Anh</strong><span>Khách từ Hải Phòng · Lịch trình 3N2Đ</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TRAVEL GUIDE / BLOG SECTION (AUTO-UPDATED BY DECAP CMS) -->
+  <section class="sec">
     <div class="container">
       <div class="sec-header">
         <div>
@@ -1277,10 +1661,15 @@ fs.writeFileSync(path.join(__dirname, 'index.html'), wrapPage({
 // =========================================================================
 const sitemapEntries = [
   { loc: `${SITE_URL}/`, prio: '1.0', freq: 'weekly' },
+  { loc: `${SITE_URL}/tour-du-lich.html`, prio: '0.95', freq: 'weekly' },
+  ...TOURS.map(t => ({ loc: `${SITE_URL}/${t.slug}.html`, prio: '0.9', freq: 'weekly' })),
   { loc: `${SITE_URL}/ve-vui-choi.html`, prio: '0.95', freq: 'weekly' },
   ...ATTRACTIONS.map(a => ({ loc: `${SITE_URL}/${a.slug}.html`, prio: '0.9', freq: 'weekly' })),
-  { loc: `${SITE_URL}/lien-he.html`, prio: '0.8', freq: 'monthly' },
   { loc: `${SITE_URL}/cam-nang-an-sap-da-nang-hoi-an.html`, prio: '0.9', freq: 'weekly' },
+  { loc: `${SITE_URL}/gioi-thieu.html`, prio: '0.7', freq: 'monthly' },
+  { loc: `${SITE_URL}/dieu-khoan-dat-ve.html`, prio: '0.6', freq: 'monthly' },
+  { loc: `${SITE_URL}/chinh-sach-bao-mat.html`, prio: '0.6', freq: 'monthly' },
+  { loc: `${SITE_URL}/lien-he.html`, prio: '0.8', freq: 'monthly' },
   { loc: `${SITE_URL}/blog/`, prio: '0.9', freq: 'weekly' },
   ...posts.map(p => ({ loc: `${SITE_URL}/blog/${p.slug}.html`, prio: '0.8', freq: 'monthly', lastmod: p.date }))
 ];

@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vevuichoidananghoian.netlify.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/tour-du-lich.html</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/tour-ba-na-hills-1-ngay.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/tour-nui-than-tai-1-ngay.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/tour-ngu-hanh-son-rung-dua-hoi-an-1-ngay.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/tour-da-nang-hoi-an-3n2d.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/ve-vui-choi.html</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/ve-ba-na-hills.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/ve-nui-than-tai.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/ve-ky-uc-hoi-an.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/ve-rung-dua-7-mau.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/ve-mikazuki-365.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://vevuichoidananghoian.netlify.app/lien-he.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/cam-nang-an-sap-da-nang-hoi-an.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/gioi-thieu.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/dieu-khoan-dat-ve.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/chinh-sach-bao-mat.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vevuichoidananghoian.netlify.app/lien-he.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/blog/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/blog/gia-ve-cong-vien-nuoc-mikazuki-365-da-nang-2027.html</loc><lastmod>2027-01-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://vevuichoidananghoian.netlify.app/blog/review-show-ky-uc-hoi-an-nen-chon-ghe-eco-high-hay-vip.html</loc><lastmod>2027-01-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
